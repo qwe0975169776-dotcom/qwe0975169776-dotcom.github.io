@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>古典魔力客 EP09《19世紀的萬世巨星》互動闖關</title>
+<style>
+  :root {
+    --bg-1: #FFF7E6;
+    --bg-2: #FFE8CC;
+    --primary: #E85D04;
+    --primary-dark: #C84B00;
+    --secondary: #3A86FF;
+    --secondary-dark: #2563EB;
+    --accent: #FFB703;
+    --success: #2A9D8F;
+    --success-bg: #E6F7F5;
+    --error: #E63946;
+    --error-bg: #FDECEC;
+    --text: #2B2D42;
+    --muted: #5C6278;
+    --card: #FFFFFF;
+    --radius: 20px;
+    --shadow: 0 8px 24px rgba(43, 45, 66, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 880px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 4px solid #FFD166;
+  }
+
+  header {
+    background: linear-gradient(135deg, #FF7B00 0%, #E85D04 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  header .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: clamp(24px, 4.5vw, 34px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFF3D6;
+    padding: 12px 24px;
+    border-bottom: 2px solid #FFE0A3;
+    font-size: 18px;
+    font-weight: 700;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stage-pill {
+    background: var(--secondary);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 17px;
+  }
+
+  .score-pill {
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 18px;
+  }
+
+  main {
+    padding: 24px;
+    min-height: 440px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.92); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  /* Start Screen */
+  .start-box {
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  .start-icon {
+    font-size: 72px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: pop 1.4s infinite alternate ease-in-out;
+  }
+
+  .start-box h2 {
+    font-size: 28px;
+    margin: 8px 0 12px;
+    color: var(--primary-dark);
+  }
+
+  .start-box p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 24px;
+  }
+
+  .rule-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 0 auto 28px;
+    max-width: 640px;
+  }
+
+  .rule-card {
+    background: #FFF9EB;
+    border: 2px solid #FFD166;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: left;
+  }
+
+  .rule-card h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--primary);
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: var(--secondary-dark);
+  }
+
+  /* Quiz Stage */
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+
+  .progress-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar {
+    height: 14px;
+    background: #EDF2F7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFB703, #E85D04);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+    width: 0%;
+  }
+
+  .question-card {
+    background: #FFFDF7;
+    border: 3px solid #FFE0A3;
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+
+  .question-text {
+    font-size: clamp(22px, 3.6vw, 27px);
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .option-btn {
+    text-align: left;
+    background: #FFFFFF;
+    border: 3px solid #D9E2EC;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.18s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: #F0F6FF;
+    transform: translateY(-2px);
+  }
+
+  .option-btn .opt-label {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #EDF2F7;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 19px;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #155E55;
+    animation: pop 0.35s ease;
+  }
+
+  .option-btn.correct .opt-label {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #9B1C26;
+    animation: shake 0.4s ease;
+  }
+
+  .option-btn.wrong .opt-label {
+    background: var(--error);
+    color: #fff;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 19px;
+    line-height: 1.55;
+    font-weight: 700;
+    display: none;
+  }
+
+  .feedback-box.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.good {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #155E55;
+  }
+
+  .feedback-box.bad {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+    color: #9B1C26;
+  }
+
+  .next-wrap {
+    margin-top: 20px;
+    text-align: right;
+    display: none;
+  }
+
+  .next-wrap.show {
+    display: block;
+  }
+
+  /* Matching Stage */
+  .match-intro {
+    background: #EEF5FF;
+    border: 2px solid #B6D4FE;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E40AF;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 680px) {
+    .match-board {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .match-col-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 0 0 12px;
+    text-align: center;
+    background: #FFF3D6;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .drag-list, .drop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .drag-card {
+    background: linear-gradient(135deg, #FFFDF7, #FFF3D6);
+    border: 3px solid #FFB703;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 4px 10px rgba(255, 183, 3, 0.22);
+    transition: transform 0.15s, border-color 0.15s, opacity 0.2s;
+  }
+
+  .drag-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+
+  .drag-card.selected {
+    border-color: var(--secondary);
+    background: #E0EEFF;
+    box-shadow: 0 0 0 4px rgba(58, 134, 255, 0.25);
+  }
+
+  .drag-card.matched {
+    opacity: 0.35;
+    pointer-events: none;
+    text-decoration: line-through;
+    border-color: #CBD5E1;
+    background: #F1F5F9;
+    box-shadow: none;
+  }
+
+  .drop-zone {
+    background: #FFFFFF;
+    border: 3px dashed #94A3B8;
+    border-radius: 16px;
+    padding: 12px 16px;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .drop-zone.over {
+    border-color: var(--secondary);
+    background: #EFF6FF;
+    transform: scale(1.02);
+  }
+
+  .drop-zone.wrong-flash {
+    border-color: var(--error);
+    background: var(--error-bg);
+    animation: shake 0.4s ease;
+  }
+
+  .drop-zone.matched {
+    border-style: solid;
+    border-color: var(--success);
+    background: var(--success-bg);
+    animation: pop 0.35s ease;
+    cursor: default;
+  }
+
+  .drop-desc {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .drop-slot {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--muted);
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 5px 10px;
+    display: inline-block;
+    align-self: flex-start;
+  }
+
+  .drop-zone.matched .drop-slot {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .floating-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.92;
+    transform: scale(1.05);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  }
+
+  .match-toast {
+    margin-top: 16px;
+    min-height: 32px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  /* Result Screen */
+  .result-box {
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  .trophy {
+    font-size: 80px;
+    display: inline-block;
+    animation: pop 0.9s ease infinite alternate;
+  }
+
+  .result-score {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 8px 0;
+  }
+
+  .result-msg {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 10px 0 8px;
+  }
+
+  .result-detail {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 26px;
+  }
+
+  /* Confetti Canvas */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  footer {
+    margin-top: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #7A5C3E;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="app">
+  <header>
+    <div class="badge">古典魔力客 EP09 互動遊戲</div>
+    <h1>19世紀的萬世巨星</h1>
+  </header>
+
+  <div class="status-bar">
+    <div class="stage-pill" id="stageLabel">準備出發</div>
+    <div class="score-pill">總分：<span id="scoreDisplay">0</span> 分</div>
+  </div>
+
+  <main>
+    <!-- 開始畫面 -->
+    <section id="screen-start" class="screen active">
+      <div class="start-box">
+        <div class="start-icon">🎻🎹</div>
+        <h2>歡迎來到 19 世紀巨星舞台！</h2>
+        <p>一起認識小提琴巨星帕格尼尼、鋼琴巨星李斯特，還有現代小提琴家軒豪的小秘密吧！完成兩個關卡就能獲得巨星徽章！</p>
+        <div class="rule-cards">
+          <div class="rule-card">
+            <h3>第一關：巨星知識闖關</h3>
+            <p>共有 6 題選擇題，每題 10 分。仔細想想節目內容，一次挑戰一題！</p>
+          </div>
+          <div class="rule-card">
+            <h3>第二關：巨星特色配對</h3>
+            <p>共有 6 組卡片，每組 10 分。把左邊卡片拖曳（或點選）到右邊正確說明上！</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnStart">開始闖關 ▶</button>
+      </div>
+    </section>
+
+    <!-- 第一關：選擇題 -->
+    <section id="screen-quiz" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-text">
+          <span id="qCounter">第 1 題 / 共 6 題</span>
+          <span>每題 10 分</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="qProgress"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="question-text" id="qText"></p>
+      </div>
+
+      <div class="options" id="qOptions"></div>
+
+      <div class="feedback-box" id="qFeedback"></div>
+
+      <div class="next-wrap" id="qNextWrap">
+        <button class="btn btn-secondary" id="btnNextQ">下一題 ▶</button>
+      </div>
+    </section>
+
+    <!-- 第二關：拖曳配對 -->
+    <section id="screen-match" class="screen">
+      <div class="match-intro">
+        💡 玩法：用手指或滑鼠把「左邊的巨星與關鍵字」拖到右邊對應的格子裡（也可以先點左邊卡片，再點右邊格子喔）！
+      </div>
+
+      <div class="match-board">
+        <div>
+          <div class="match-col-title">巨星與關鍵字</div>
+          <div class="drag-list" id="dragList"></div>
+        </div>
+        <div>
+          <div class="match-col-title">特色說明</div>
+          <div class="drop-list" id="dropList"></div>
+        </div>
+      </div>
+
+      <div class="match-toast" id="matchToast">已完成 0 / 6 組</div>
+    </section>
+
+    <!-- 結算畫面 -->
+    <section id="screen-result" class="screen">
+      <div class="result-box">
+        <div class="trophy" id="resultIcon">🏆</div>
+        <div class="result-score"><span id="finalScore">0</span> / 120 分</div>
+        <div class="result-msg" id="resultMsg"></div>
+        <div class="result-detail" id="resultDetail"></div>
+        <button class="btn btn-primary" id="btnRestart">再玩一次 ↺</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>製作者 Alex Wang</footer>
+
+<script>
+  const quizData = [
+    {
+      q: "19 世紀的音樂家為什麼可以不用只靠宮廷資助，能夠自由創作音樂？",
+      options: [
+        "音樂廳普及，民眾買票聽音樂會與買樂譜，讓音樂家有收入",
+        "音樂家每天都在宮廷裡比賽誰跑得最快",
+        "那時候已經有網路可以賣線上門票",
+        "國王把所有樂譜免費送給大家"
+      ],
+      answer: 0,
+      reason: "19 世紀各地出現給一般民眾的音樂廳，大家愛上聽音樂會與學音樂，音樂家就能靠演出和賣樂譜維生，自由創作更有特色的作品！"
+    },
+    {
+      q: "帕格尼尼的《第 13 號隨想曲》因為運用了「拋弓」技巧，又有什麼別名？",
+      options: [
+        "天使的歌聲",
+        "魔鬼的笑聲",
+        "貓咪的叫聲",
+        "雷公的吼聲"
+      ],
+      answer: 1,
+      reason: "把弓拋向空中敲擊琴弦的「拋弓」技巧，會發出像魔鬼笑聲一樣的聲音，所以《第 13 號隨想曲》又被稱為〈魔鬼的笑聲〉。"
+    },
+    {
+      q: "帕格尼尼被稱為「效果之王」，他在舞台上曾做過哪件讓觀眾驚呆的事？",
+      options: [
+        "邊拉小提琴邊倒立走路",
+        "把四根琴弦全部拆掉才開始拉",
+        "先在高音三根弦動手腳讓弦斷掉，最後只用一根弦拉完全曲",
+        "拉到一半跑下台請觀眾幫他拉"
+      ],
+      answer: 2,
+      reason: "帕格尼尼會在演奏會前把高音的三根弦動手腳，讓它們拉到一半斷掉，最後只靠一根弦拉完全曲，超會抓住觀眾的心！"
+    },
+    {
+      q: "節目中受訪的現代小提琴家軒豪，上台前「不會」做哪一件事？",
+      options: [
+        "一定要吃飽，才有力氣上台",
+        "暖身，讓身心進入演奏狀態",
+        "對自己說「你可以的」自我鼓勵",
+        "故意不吃飯，讓肚子咕嚕叫"
+      ],
+      answer: 3,
+      reason: "軒豪說上台前一定要吃飽才有力氣，也會暖身並對自己說「你可以的」來緩解緊張喔！"
+    },
+    {
+      q: "鋼琴巨星「視譜王」李斯特，是聽了哪一位大師的演出後，立志苦練成為巨星？",
+      options: [
+        "帕格尼尼",
+        "魔力客",
+        "奇奇和靈靈",
+        "水果奶奶"
+      ],
+      answer: 0,
+      reason: "李斯特聽完帕格尼尼的演出後大受震撼，立志要成為鋼琴界的帕格尼尼，每天苦練四、五個小時並大量閱讀思考！"
+    },
+    {
+      q: "李斯特苦練鋼琴後，讓一台鋼琴既能像人唱歌、又能像整個樂團，這稱為什麼？",
+      options: [
+        "縮小化與安靜化",
+        "人聲化與交響化",
+        "電子化與自動化",
+        "快轉化與靜音化"
+      ],
+      answer: 1,
+      reason: "「人聲化」是讓鋼琴模仿人說話或唱歌的聲音，「交響化」則是把一台鋼琴變成一整個交響樂團！"
+    }
+  ];
+
+  const matchPairs = [
+    { id: "p1", left: "帕格尼尼", right: "傳說一秒可拉 12 個音、穿全黑拉琴的小提琴巨星" },
+    { id: "p2", left: "李斯特", right: "視譜與即興能力超強、每天苦練 4–5 小時的鋼琴巨星" },
+    { id: "p3", left: "拋弓", right: "把弓拋到空中打在琴弦上，像〈魔鬼的笑聲〉的技巧" },
+    { id: "p4", left: "人聲化", right: "讓鋼琴模仿人說話或聲樂家唱歌的聲音" },
+    { id: "p5", left: "交響化", right: "用一台鋼琴做出一整個交響樂團的豐富變化" },
+    { id: "p6", left: "上台前小儀式", right: "吃飽、暖身，並對自己說「你可以的」" }
+  ];
+
+  let score = 0;
+  let quizIndex = 0;
+  let quizCorrectCount = 0;
+  let matchSolvedCount = 0;
+  let selectedLeftId = null;
+  let matchAttemptedWrong = new Set();
+
+  const screens = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    match: document.getElementById("screen-match"),
+    result: document.getElementById("screen-result")
+  };
+
+  const stageLabel = document.getElementById("stageLabel");
+  const scoreDisplay = document.getElementById("scoreDisplay");
+
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+  }
+
+  function updateScore(delta) {
+    score += delta;
+    scoreDisplay.textContent = score;
+  }
+
+  // Confetti effect
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let confettiAnim = null;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti(count = 55) {
+    const colors = ["#FF7B00", "#FFB703", "#3A86FF", "#2A9D8F", "#FF4D6D", "#8338EC"];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 11 - 4,
+        size: Math.random() * 8 + 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        life: 70 + Math.random() * 35
+      });
+    }
+    if (!confettiAnim) animateConfetti();
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.32;
+      p.rot += p.vrot;
+      p.life--;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    }
+    if (particles.length > 0) {
+      confettiAnim = requestAnimationFrame(animateConfetti);
+    } else {
+      confettiAnim = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  // Stage 1: Quiz
+  function startQuiz() {
+    score = 0;
+    quizIndex = 0;
+    quizCorrectCount = 0;
+    scoreDisplay.textContent = "0";
+    stageLabel.textContent = "第一關：巨星知識闖關";
+    showScreen("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const item = quizData[quizIndex];
+    document.getElementById("qCounter").textContent = `第 ${quizIndex + 1} 題 / 共 ${quizData.length} 題`;
+    document.getElementById("qProgress").style.width = `${((quizIndex) / quizData.length) * 100}%`;
+    document.getElementById("qText").textContent = item.q;
+
+    const optsEl = document.getElementById("qOptions");
+    optsEl.innerHTML = "";
+    const labels = ["A", "B", "C", "D"];
+
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = `<span class="opt-label">${labels[idx]}</span><span>${opt}</span>`;
+      btn.addEventListener("click", () => handleAnswer(idx, btn));
+      optsEl.appendChild(btn);
+    });
+
+    const fb = document.getElementById("qFeedback");
+    fb.className = "feedback-box";
+    fb.textContent = "";
+    document.getElementById("qNextWrap").classList.remove("show");
+  }
+
+  function handleAnswer(selectedIdx, clickedBtn) {
+    const item = quizData[quizIndex];
+    const buttons = document.querySelectorAll("#qOptions .option-btn");
+    buttons.forEach(b => (b.disabled = true));
+
+    const fb = document.getElementById("qFeedback");
+    if (selectedIdx === item.answer) {
+      clickedBtn.classList.add("correct");
+      updateScore(10);
+      quizCorrectCount++;
+      fb.className = "feedback-box show good";
+      fb.innerHTML = `🎉 答對了！太棒了！<br>${item.reason}`;
+      launchConfetti(45);
+    } else {
+      clickedBtn.classList.add("wrong");
+      buttons[item.answer].classList.add("correct");
+      fb.className = "feedback-box show bad";
+      fb.innerHTML = `💡 差一點點！正確答案是「${item.options[item.answer]}」。<br>${item.reason}`;
+    }
+
+    document.getElementById("qProgress").style.width = `${((quizIndex + 1) / quizData.length) * 100}%`;
+    const nextBtn = document.getElementById("btnNextQ");
+    nextBtn.textContent = quizIndex < quizData.length - 1 ? "下一題 ▶" : "前進第二關 ▶";
+    document.getElementById("qNextWrap").classList.add("show");
+  }
+
+  document.getElementById("btnNextQ").addEventListener("click", () => {
+    if (quizIndex < quizData.length - 1) {
+      quizIndex++;
+      renderQuestion();
+    } else {
+      startMatch();
+    }
+  });
+
+  // Stage 2: Drag & Drop + Tap Matching
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startMatch() {
+    matchSolvedCount = 0;
+    selectedLeftId = null;
+    matchAttemptedWrong = new Set();
+    stageLabel.textContent = "第二關：巨星特色配對";
+    document.getElementById("matchToast").textContent = `已完成 0 / ${matchPairs.length} 組`;
+    showScreen("match");
+
+    const dragList = document.getElementById("dragList");
+    const dropList = document.getElementById("dropList");
+    dragList.innerHTML = "";
+    dropList.innerHTML = "";
+
+    const leftItems = shuffle(matchPairs);
+    const rightItems = shuffle(matchPairs);
+
+    leftItems.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "drag-card";
+      card.textContent = item.left;
+      card.dataset.id = item.id;
+      attachPointerDrag(card);
+      dragList.appendChild(card);
+    });
+
+    rightItems.forEach(item => {
+      const zone = document.createElement("div");
+      zone.className = "drop-zone";
+      zone.dataset.id = item.id;
+      zone.innerHTML = `<div class="drop-slot">拖到這裡或點選配對</div><div class="drop-desc">${item.right}</div>`;
+      zone.addEventListener("click", () => {
+        if (zone.classList.contains("matched")) return;
+        if (selectedLeftId) {
+          checkMatch(selectedLeftId, zone);
+        }
+      });
+      dropList.appendChild(zone);
+    });
+  }
+
+  function attachPointerDrag(card) {
+    let ghost = null;
+    let startX = 0, startY = 0;
+    let moved = false;
+
+    card.addEventListener("pointerdown", e => {
+      if (card.classList.contains("matched")) return;
+      card.setPointerCapture(e.pointerId);
+      startX = e.clientX;
+      startY = e.clientY;
+      moved = false;
+
+      const onMove = ev => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) > 8) {
+          moved = true;
+          clearSelection();
+          ghost = card.cloneNode(true);
+          ghost.classList.add("floating-ghost");
+          ghost.style.width = card.offsetWidth + "px";
+          document.body.appendChild(ghost);
+        }
+        if (ghost) {
+          ghost.style.left = (ev.clientX - card.offsetWidth / 2) + "px";
+          ghost.style.top = (ev.clientY - card.offsetHeight / 2) + "px";
+          highlightDropZone(ev.clientX, ev.clientY);
+        }
+      };
+
+      const onUp = ev => {
+        card.removeEventListener("pointermove", onMove);
+        card.removeEventListener("pointerup", onUp);
+        card.removeEventListener("pointercancel", onUp);
+        if (ghost) {
+          ghost.remove();
+          ghost = null;
+          const targetZone = findDropZone(ev.clientX, ev.clientY);
+          clearZoneHighlight();
+          if (targetZone && !targetZone.classList.contains("matched")) {
+            checkMatch(card.dataset.id, targetZone);
+          }
+        } else if (!moved) {
+          // Tap-to-select fallback
+          if (selectedLeftId === card.dataset.id) {
+            clearSelection();
+          } else {
+            clearSelection();
+            selectedLeftId = card.dataset.id;
+            card.classList.add("selected");
+          }
+        }
+      };
+
+      card.addEventListener("pointermove", onMove);
+      card.addEventListener("pointerup", onUp);
+      card.addEventListener("pointercancel", onUp);
+    });
+  }
+
+  function clearSelection() {
+    selectedLeftId = null;
+    document.querySelectorAll(".drag-card.selected").forEach(c => c.classList.remove("selected"));
+  }
+
+  function findDropZone(x, y) {
+    const zones = document.querySelectorAll(".drop-zone");
+    for (const z of zones) {
+      const r = z.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+        return z;
+      }
+    }
+    return null;
+  }
+
+  function clearZoneHighlight() {
+    document.querySelectorAll(".drop-zone.over").forEach(z => z.classList.remove("over"));
+  }
+
+  function highlightDropZone(x, y) {
+    clearZoneHighlight();
+    const z = findDropZone(x, y);
+    if (z && !z.classList.contains("matched")) {
+      z.classList.add("over");
+    }
+  }
+
+  function checkMatch(leftId, zone) {
+    const toast = document.getElementById("matchToast");
+    clearSelection();
+
+    if (leftId === zone.dataset.id) {
+      const card = document.querySelector(`.drag-card[data-id="${leftId}"]`);
+      card.classList.add("matched");
+      zone.classList.add("matched");
+      zone.querySelector(".drop-slot").textContent = "✔ " + card.textContent;
+      matchSolvedCount++;
+      updateScore(10);
+      launchConfetti(35);
+      toast.style.color = "#155E55";
+      toast.textContent = `🎉 配對成功！已完成 ${matchSolvedCount} / ${matchPairs.length} 組`;
+
+      if (matchSolvedCount === matchPairs.length) {
+        setTimeout(showResult, 900);
+      }
+    } else {
+      zone.classList.add("wrong-flash");
+      toast.style.color = "#9B1C26";
+      toast.textContent = "💡 這個不太對喔，再想一下試試看！";
+      setTimeout(() => zone.classList.remove("wrong-flash"), 450);
+    }
+  }
+
+  // Result Screen
+  function showResult() {
+    stageLabel.textContent = "闖關完成！";
+    document.getElementById("finalScore").textContent = score;
+
+    let msg = "";
+    let icon = "🏆";
+    if (score === 120) {
+      msg = "超級滿分！你是 19 世紀古典巨星大專家！";
+      icon = "👑";
+    } else if (score >= 90) {
+      msg = "太厲害了！你對萬世巨星非常熟悉喔！";
+      icon = "🏆";
+    } else {
+      msg = "挑戰完成！再玩一次一定能拿到更高分！";
+      icon = "🌟";
+    }
+
+    document.getElementById("resultIcon").textContent = icon;
+    document.getElementById("resultMsg").textContent = msg;
+    document.getElementById("resultDetail").textContent =
+      `第一關選擇題答對 ${quizCorrectCount} / ${quizData.length} 題，第二關配對完成 ${matchSolvedCount} / ${matchPairs.length} 組！`;
+
+    showScreen("result");
+    launchConfetti(100);
+  }
+
+  document.getElementById("btnStart").addEventListener("click", startQuiz);
+  document.getElementById("btnRestart").addEventListener("click", startQuiz);
+</script>
+<a href="./" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#3b2a1a;color:#fff;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;text-decoration:none;opacity:.88;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回首頁</a><!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body>
+</html>

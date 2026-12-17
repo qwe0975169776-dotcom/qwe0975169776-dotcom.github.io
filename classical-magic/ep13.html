@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古典魔力客 EP13：戰事一來，音樂也得搬家 互動闖關</title>
+<style>
+  :root {
+    --bg: #0c1f26;
+    --card: #13313d;
+    --card-light: #1e4b5c;
+    --gold: #f59e0b;
+    --gold-light: #fde68a;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --success: #22c55e;
+    --error: #ef4444;
+    --accent: #2dd4bf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: radial-gradient(circle at top, #164e63 0%, var(--bg) 70%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px;
+  }
+  header {
+    text-align: center;
+    max-width: 780px;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(45, 212, 191, 0.2);
+    color: #99f6e4;
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .stage-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 2px solid var(--card-light);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--gold);
+    color: #0c1f26;
+    border-color: var(--gold-light);
+  }
+  .container {
+    max-width: 780px;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--card-light);
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .hidden { display: none !important; }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: var(--card-light);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+  .options-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .opt-btn {
+    background: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--card-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #102a33;
+  }
+  .opt-btn.correct {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--success);
+    color: #bbf7d0;
+  }
+  .opt-btn.wrong {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--error);
+    color: #fecaca;
+  }
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(45, 212, 191, 0.12);
+    border-left: 4px solid var(--accent);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  .btn-primary {
+    margin-top: 18px;
+    background: var(--gold);
+    color: #0c1f26;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .match-instruction {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.98rem;
+    text-align: center;
+  }
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) {
+    .match-board { grid-template-columns: 1fr; }
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .col-title {
+    text-align: center;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+  .drag-item, .drop-zone {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .drag-item {
+    background: #115e59;
+    border: 2px solid var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: grab;
+    text-align: center;
+  }
+  .drag-item.selected {
+    background: var(--gold);
+    color: #0c1f26;
+    border-color: var(--gold-light);
+    transform: scale(1.02);
+  }
+  .drag-item.matched {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--success);
+    color: #86efac;
+    cursor: default;
+    opacity: 0.7;
+  }
+  .drop-zone {
+    background: var(--bg);
+    border: 2px dashed var(--card-light);
+    color: var(--text);
+    cursor: pointer;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .drop-zone.drag-over {
+    border-color: var(--gold);
+    background: rgba(245, 158, 11, 0.12);
+  }
+  .drop-zone.matched {
+    border-style: solid;
+    border-color: var(--success);
+    background: rgba(34, 197, 94, 0.15);
+  }
+  .drop-zone.shake {
+    border-color: var(--error);
+    animation: shake 0.3s;
+  }
+  .matched-tag {
+    background: var(--success);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .result-box {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .result-box h2 {
+    color: var(--gold-light);
+    font-size: 1.7rem;
+    margin: 0 0 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">古典魔力客 EP13 互動挑戰</div>
+  <h1>戰事一來，音樂也得搬家</h1>
+  <p class="subtitle">十二音列 × 好萊塢電影配樂 — 成為小小電影配樂師！</p>
+</header>
+
+<div class="stage-nav">
+  <button class="tab-btn active" id="tab1" onclick="switchStage(1)">關卡一：音樂大搬家闖關</button>
+  <button class="tab-btn" id="tab2" onclick="switchStage(2)">關卡二：概念特色配對</button>
+</div>
+
+<div class="container" id="stage1">
+  <div id="quiz-area">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="q-meta">
+      <span id="q-counter">第 1 / 6 題</span>
+      <span id="q-score">得分：0</span>
+    </div>
+    <p class="q-text" id="q-text"></p>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">下一題 →</button>
+  </div>
+  <div class="result-box hidden" id="quiz-result">
+    <h2>🎉 關卡一完成！</h2>
+    <p id="final-score-text" style="font-size:1.2rem; margin-bottom:20px;"></p>
+    <button class="btn-primary" onclick="switchStage(2)">前往關卡二：概念特色配對 →</button>
+    <button class="tab-btn" style="margin-left:8px;" onclick="initQuiz()">重新挑戰關卡一</button>
+  </div>
+</div>
+
+<div class="container hidden" id="stage2">
+  <p class="match-instruction">將左邊的「音樂概念」<strong>拖曳</strong>到右邊正確的說明上（也可以先<strong>點選左邊、再點選右邊</strong>配對喔！）</p>
+  <div class="match-board" id="match-board">
+    <div class="match-col">
+      <div class="col-title">音樂概念</div>
+      <div id="drag-list" class="match-col"></div>
+    </div>
+    <div class="match-col">
+      <div class="col-title">對應特色</div>
+      <div id="drop-list" class="match-col"></div>
+    </div>
+  </div>
+  <div class="result-box hidden" id="match-result">
+    <h2>🏆 恭喜全部配對成功！</h2>
+    <p style="font-size:1.1rem; color:var(--muted);">你已經完全掌握十二音列與好萊塢電影配樂的秘密了！</p>
+    <button class="btn-primary" onclick="initMatch()">再玩一次配對</button>
+  </div>
+</div>
+
+<script>
+const quizData = [
+  {
+    q: "20 世紀上半葉，什麼原因讓許多歐洲前衛音樂家紛紛移居到美國？",
+    opts: ["兩次世界大戰爆發，主戰場不在美洲", "歐洲所有的鋼琴都壞掉了", "美國免費送每個人一座音樂廳"],
+    ans: 0,
+    exp: "因為兩次世界大戰的主戰場不在美洲，許多歐洲音樂家逃亡到美國，意外帶動了美國古典音樂與電影配樂的起飛！"
+  },
+  {
+    q: "節目中用「絲滑無比的鮮奶油」來比喻哪一種聽覺感受？",
+    opts: ["和諧音程", "不和諧音程", "打雷的聲音"],
+    ans: 0,
+    exp: "和諧音程聽起來輕鬆舒服，就像絲滑的鮮奶油；不和諧音程則像濃湯撒上黑胡椒，帶點刺激與緊張！"
+  },
+  {
+    q: "關於荀白克發明的「十二音列」，哪一個說法是正確的？",
+    opts: ["12 個音一樣重要，一開始要先輪流出現一次", "只能使用鋼琴的白鍵", "結尾一定要回到 Do-Mi-Sol"],
+    ans: 0,
+    exp: "十二音列強調 12 個音地位平等，曲子開始時必須讓 12 個音都輪流出現過一次才能重複！"
+  },
+  {
+    q: "設計十二音列時，為什麼不能把 Do-Mi-Sol 排在一起？",
+    opts: ["因為聽起來像傳統的 C 大調和弦", "因為鋼琴彈不出這三個音", "因為這三個音太難聽了"],
+    ans: 0,
+    exp: "十二音列是為了打破傳統大小調，所以要避免排成聽起來像大小調的和弦（例如改成 Do-Mi-升Fa 就可以）！"
+  },
+  {
+    q: "早年卓別林默片時代的配樂，通常是怎麼演奏的？",
+    opts: ["用鋼琴或小合奏團現場演奏現成的音樂", "由兩百人的交響樂團預先錄音", "全部由演員自己邊演邊唱"],
+    ans: 0,
+    exp: "早年默片配樂大多拿現成的古典或流行樂曲，靠鋼琴或小合奏團在戲院裡現場伴奏。"
+  },
+  {
+    q: "現代好萊塢電影配樂常會幫主角寫專屬主題旋律，這跟哪種古典音樂形式很像？",
+    opts: ["歌劇", "無伴奏大提琴組曲", "練習曲"],
+    ans: 0,
+    exp: "現代電影配樂借鏡了歌劇的手法，為重要角色或場景寫專屬主題旋律，一響起就知道主角登場了！"
+  }
+];
+
+let curQ = 0, score = 0;
+
+function initQuiz() {
+  curQ = 0; score = 0;
+  document.getElementById('quiz-area').classList.remove('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = quizData[curQ];
+  document.getElementById('q-counter').textContent = `第 ${curQ + 1} / ${quizData.length} 題`;
+  document.getElementById('q-score').textContent = `得分：${score}`;
+  document.getElementById('progress-fill').style.width = `${(curQ / quizData.length) * 100}%`;
+  document.getElementById('q-text').textContent = item.q;
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  item.opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => selectOption(idx, btn);
+    grid.appendChild(btn);
+  });
+  document.getElementById('feedback').classList.add('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+function selectOption(idx, btn) {
+  const item = quizData[curQ];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedback');
+  if (idx === item.ans) {
+    btn.classList.add('correct');
+    score++;
+    fb.innerHTML = `<strong>✅ 答對了！</strong> ${item.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    btns[item.ans].classList.add('correct');
+    fb.innerHTML = `<strong>❌ 再接再厲！</strong> ${item.exp}`;
+  }
+  document.getElementById('q-score').textContent = `得分：${score}`;
+  fb.classList.remove('hidden');
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.textContent = curQ === quizData.length - 1 ? '查看成績 →' : '下一題 →';
+  nextBtn.classList.remove('hidden');
+}
+
+function nextQuestion() {
+  curQ++;
+  if (curQ < quizData.length) {
+    renderQuestion();
+  } else {
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('quiz-area').classList.add('hidden');
+    document.getElementById('quiz-result').classList.remove('hidden');
+    document.getElementById('final-score-text').textContent = `你答對了 ${score} / ${quizData.length} 題！`;
+  }
+}
+
+const matchPairs = [
+  { id: 'p1', left: '和諧音程', right: '聽起來輕鬆舒服，像絲滑的鮮奶油' },
+  { id: 'p2', left: '不和諧音程', right: '聽起來刺刺的、緊張，像濃湯撒上黑胡椒' },
+  { id: 'p3', left: '十二音列', right: '12 個音地位平等，適合危險與懸疑劇情' },
+  { id: 'p4', left: '默片時代配樂', right: '用現成樂曲，靠鋼琴或小合奏團現場伴奏' },
+  { id: 'p5', left: '現代電影配樂', right: '交響樂團磅礴演出，並為主角寫專屬旋律' },
+  { id: 'p6', left: '好萊塢（加州）', right: '許多逃亡歐洲音樂家影響電影配樂的地方' }
+];
+
+let selectedId = null;
+let matchedCount = 0;
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function initMatch() {
+  selectedId = null;
+  matchedCount = 0;
+  document.getElementById('match-result').classList.add('hidden');
+  const dragList = document.getElementById('drag-list');
+  const dropList = document.getElementById('drop-list');
+  dragList.innerHTML = '';
+  dropList.innerHTML = '';
+
+  shuffle(matchPairs).forEach(pair => {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.textContent = pair.left;
+    el.draggable = true;
+    el.dataset.id = pair.id;
+    el.addEventListener('dragstart', e => {
+      if (el.classList.contains('matched')) return;
+      e.dataTransfer.setData('text/plain', pair.id);
+      selectLeft(pair.id, el);
+    });
+    el.addEventListener('click', () => {
+      if (el.classList.contains('matched')) return;
+      selectLeft(pair.id, el);
+    });
+    dragList.appendChild(el);
+  });
+
+  shuffle(matchPairs).forEach(pair => {
+    const zone = document.createElement('div');
+    zone.className = 'drop-zone';
+    zone.dataset.id = pair.id;
+    zone.innerHTML = `<span>${pair.right}</span>`;
+    zone.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (!zone.classList.contains('matched')) zone.classList.add('drag-over');
+    });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const draggedId = e.dataTransfer.getData('text/plain') || selectedId;
+      attemptMatch(draggedId, zone);
+    });
+    zone.addEventListener('click', () => {
+      if (selectedId && !zone.classList.contains('matched')) {
+        attemptMatch(selectedId, zone);
+      }
+    });
+    dropList.appendChild(zone);
+  });
+}
+
+function selectLeft(id, el) {
+  document.querySelectorAll('.drag-item').forEach(d => d.classList.remove('selected'));
+  selectedId = id;
+  el.classList.add('selected');
+}
+
+function attemptMatch(leftId, zone) {
+  if (!leftId || zone.classList.contains('matched')) return;
+  if (leftId === zone.dataset.id) {
+    const leftEl = document.querySelector(`.drag-item[data-id="${leftId}"]`);
+    leftEl.classList.remove('selected');
+    leftEl.classList.add('matched');
+    leftEl.draggable = false;
+    zone.classList.add('matched');
+    zone.innerHTML += `<span class="matched-tag">✓ ${leftEl.textContent}</span>`;
+    selectedId = null;
+    matchedCount++;
+    if (matchedCount === matchPairs.length) {
+      document.getElementById('match-result').classList.remove('hidden');
+    }
+  } else {
+    zone.classList.add('shake');
+    setTimeout(() => zone.classList.remove('shake'), 350);
+  }
+}
+
+function switchStage(num) {
+  document.getElementById('stage1').classList.toggle('hidden', num !== 1);
+  document.getElementById('stage2').classList.toggle('hidden', num !== 2);
+  document.getElementById('tab1').classList.toggle('active', num === 1);
+  document.getElementById('tab2').classList.toggle('active', num === 2);
+}
+
+initQuiz();
+initMatch();
+</script>
+<a href="./" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#3b2a1a;color:#fff;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;text-decoration:none;opacity:.88;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回首頁</a><!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body>
+</html>

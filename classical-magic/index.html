@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>古典魔力客學習作答互動式練習</title>
+<meta name="claude:search" content="古典魔力客學習作答互動式練習的首頁，列出 EP01 到 EP13 共 13 集。點選一集就進入該集的選擇題闖關與互動作答。暖色米黃底的卡片排版，適合小學中高年級。也可稱為古典魔力客闖關遊戲、音樂欣賞線上測驗。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f6efe3;color:#3b2a1a}
+header{text-align:center;padding:36px 16px 20px}h1{margin:0;font-size:clamp(24px,5vw,40px);letter-spacing:2px}
+header p{margin:10px 0 0;color:#7a6650}
+.grid{max-width:960px;margin:0 auto;padding:12px 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid #d9c7a8;border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#b8863b;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.ep{font-weight:900;color:#b8863b;font-size:20px}.t{font-size:18px;font-weight:700;min-height:48px}.go{color:#7a6650;font-size:14px}
+footer{text-align:center;color:#9a8a74;font-size:13px;padding:0 0 24px}
+</style></head><body>
+<header><h1>🎻 古典魔力客學習作答互動式練習</h1><p>選一集，開始闖關作答！</p></header>
+<div class="grid">
+<a class="card" href="ep01.html"><span class="ep">EP01</span><span class="t">巴洛克音樂小測驗</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep02.html"><span class="ep">EP02</span><span class="t">巴洛克大明星</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep03.html"><span class="ep">EP03</span><span class="t">歌劇院</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep04.html"><span class="ep">EP04</span><span class="t">宮廷樂長</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep05.html"><span class="ep">EP05</span><span class="t">莫札特旅行</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep06.html"><span class="ep">EP06</span><span class="t">自由人貝多芬</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep07.html"><span class="ep">EP07</span><span class="t">舒伯特藝術歌曲</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep08.html"><span class="ep">EP08</span><span class="t">圓舞曲大挑戰</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep09.html"><span class="ep">EP09</span><span class="t">19世紀的萬世巨星</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep10.html"><span class="ep">EP10</span><span class="t">不出國便知天下事</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep11.html"><span class="ep">EP11</span><span class="t">交響樂團大挑戰</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep12.html"><span class="ep">EP12</span><span class="t">顛覆對音樂的想像</span><span class="go">開始作答 ▶</span></a>
+<a class="card" href="ep13.html"><span class="ep">EP13</span><span class="t">戰事一來，音樂也得搬家</span><span class="go">開始作答 ▶</span></a>
+</div>
+<footer>製作：Alex Wang</footer>
+<!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body></html>

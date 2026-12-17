@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>巴洛克音樂小測驗</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered "harpsichord lid" card, question on top, answer keys stacked like a keyboard below */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --ink:#1d2a3a; --muted:#5a6878;
+  --lid:#1f4e6b; --gold:#b8862b; --key:#f7f3e8; --keyline:#d9d0bb;
+  --ok:#2e7d4f; --okbg:#e3f3e9; --no:#b3412f; --nobg:#fbe8e4;
+  --display:"Noto Serif TC","Songti TC",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a22; --panel:#1b2631; --ink:#e8eef4; --muted:#9fb0c0;
+  --lid:#2b6a8f; --gold:#d9a648; --key:#26323e; --keyline:#3a4a5a;
+  --ok:#6cc792; --okbg:#1d3a2a; --no:#f08a77; --nobg:#3d231e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a22; --panel:#1b2631; --ink:#e8eef4; --muted:#9fb0c0;
+  --lid:#2b6a8f; --gold:#d9a648; --key:#26323e; --keyline:#3a4a5a;
+  --ok:#6cc792; --okbg:#1d3a2a; --no:#f08a77; --nobg:#3d231e; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;padding:24px 16px;margin:0}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(26px,5vw,38px);margin:0;text-wrap:balance}
+h1 span{color:var(--gold)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--keyline);background:transparent}
+.dot.cur{border-color:var(--lid)}
+.dot.ok{background:var(--ok);border-color:var(--ok)}
+.dot.no{background:var(--no);border-color:var(--no)}
+.card{background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 var(--keyline)}
+.lid{background:var(--lid);color:#fff;padding:22px 24px;border-bottom:4px solid var(--gold)}
+.qnum{font-size:14px;letter-spacing:.12em;opacity:.85}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(22px,4.2vw,30px);line-height:1.45;margin:6px 0 0;text-wrap:balance}
+.keys{display:flex;flex-direction:column;gap:10px;padding:20px}
+.k{font:inherit;font-size:clamp(18px,3.4vw,22px);text-align:left;background:var(--key);color:var(--ink);border:2px solid var(--keyline);border-radius:10px;padding:14px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:transform .08s}
+.k:hover:not(:disabled){border-color:var(--lid)}
+.k:active:not(:disabled){transform:translateY(2px)}
+.k:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.k b{font-family:var(--display);color:var(--gold);min-width:1.4em}
+.k:disabled{cursor:default}
+.k.ok{background:var(--okbg);border-color:var(--ok)}
+.k.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin:0 20px 20px;padding:14px 18px;border-radius:10px;font-size:18px}
+.fb.ok{background:var(--okbg)} .fb.no{background:var(--nobg)}
+.fb strong{display:block;font-size:20px}
+.fb.ok strong{color:var(--ok)} .fb.no strong{color:var(--no)}
+.next{font:inherit;font-weight:700;font-size:20px;background:var(--gold);color:#1d1406;border:0;border-radius:10px;padding:12px 28px;cursor:pointer;margin:0 20px 22px}
+.next:focus-visible{outline:3px solid var(--lid);outline-offset:2px}
+.end{padding:28px 24px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(48px,12vw,80px);color:var(--lid);font-variant-numeric:tabular-nums;line-height:1.1}
+.stars{font-size:40px;color:var(--gold);letter-spacing:.1em}
+.foot{color:var(--muted);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.k{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>巴洛克<span>音樂</span>小測驗</h1>
+    <div class="dots" id="dots" aria-label="作答進度"></div>
+  </header>
+  <main class="card" id="card" aria-live="polite"></main>
+  <p class="foot">看完影片再來挑戰！答對會變綠色，答錯會變紅色。</p>
+</div>
+
+<script>
+const QS=[
+ {q:"「巴洛克」這個名字，本來是什麼意思？",a:"形狀奇怪的珍珠",w:["閃亮的鑽石","古老的城堡","一種樂器"],e:"巴洛克本來指形狀不規則的珍珠，是後來的人取的名字。"},
+ {q:"巴洛克時期是接在哪個時期後面？",a:"文藝復興",w:["浪漫時期","現代","古典時期"],e:"文藝復興之後，人們有了很多新發現，這些感動變成了巴洛克藝術。"},
+ {q:"兩座大衛像中，哪一座看起來充滿動感？",a:"貝尼尼的大衛（正要丟石頭）",w:["米開朗基羅的大衛（戰鬥前在思考）"],e:"貝尼尼是巴洛克時期的雕刻家，他的大衛抓住丟石頭的那一瞬間，充滿動感。"},
+ {q:"按下大鍵琴的琴鍵時，裡面的弦是怎麼發聲的？",a:"撥片撥弦",w:["槌子敲弦","用弓拉弦","吹氣"],e:"大鍵琴是撥弦樂器，跟吉他一樣是「撥」的。鋼琴才是用槌子敲。"},
+ {q:"大鍵琴的聲音顆粒分明，很像哪一種國樂樂器？",a:"揚琴",w:["二胡","笛子","鑼"],e:"影片裡說大鍵琴聽起來像國樂的揚琴，一顆一顆很清楚。"},
+ {q:"大鍵琴和鋼琴比起來，大小聲的變化怎麼樣？",a:"大鍵琴變化比較小",w:["大鍵琴變化比較大","兩個一模一樣"],e:"大鍵琴不管按多用力，音量都差不多。要變大聲可以用音栓。"},
+ {q:"鋼琴想讓聲音延長時，可以怎麼做？",a:"踩延音踏板",w:["拉開音栓","把琴蓋打開","彈得更快"],e:"鋼琴有延音踏板；大鍵琴則要用手指把琴鍵按住。"},
+ {q:"巴洛克伴奏譜上的「數字低音」，數字是在告訴演奏者什麼？",a:"要彈什麼和弦",w:["要彈幾次","要彈多快","翻到第幾頁"],e:"數字低音就像流行歌譜上的和弦記號，告訴你要彈哪個和弦。"},
+ {q:"「即興演奏」是什麼意思？",a:"譜上沒寫，演奏者當場決定怎麼彈",w:["照著譜一個音都不能改","兩個人一起彈同一首曲子"],e:"巴洛克的音樂家很會即興，譜上沒寫的「隱形音符」要自己變出來。"},
+ {q:"加在主要音旁邊、讓旋律更華麗的小音符叫做什麼？",a:"裝飾音",w:["休止符","數字低音","音栓"],e:"裝飾音就像衣服上的配件。義大利和法國的裝飾音風格還不一樣喔！"},
+ {q:"影片最後演奏的小提琴曲，是哪一位作曲家寫的？",a:"柯賴里",w:["貝多芬","莫札特","蕭邦"],e:"柯賴里是義大利的小提琴家和作曲家，寫了很多小提琴與數字低音的曲子。"}
+];
+const OK=["答對了！","太棒了！","完全正確！","好厲害！","沒錯！"];
+const NO=["差一點點！","再想想看！","沒關係，記起來！"];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let order,idx,res;
+const card=document.getElementById('card'),dots=document.getElementById('dots');
+function start(){order=shuffle(QS);idx=0;res=[];renderDots();show()}
+function renderDots(){dots.innerHTML=order.map((_,i)=>`<span class="dot ${res[i]===true?'ok':res[i]===false?'no':i===idx?'cur':''}"></span>`).join('')}
+function show(){
+  const it=order[idx],opts=shuffle([it.a,...it.w]),L="ABCD";
+  card.innerHTML=`<div class="lid"><div class="qnum">第 ${idx+1} 題 / 共 ${order.length} 題</div><p class="q">${it.q}</p></div>
+  <div class="keys">${opts.map((o,i)=>`<button class="k" id="opt${i}" data-v="${o}"><b>${L[i]}</b><span>${o}</span></button>`).join('')}</div>`;
+  card.querySelectorAll('.k').forEach(b=>b.addEventListener('click',()=>answer(b,it)));
+  renderDots();
+}
+function answer(btn,it){
+  const right=btn.dataset.v===it.a;res[idx]=right;
+  card.querySelectorAll('.k').forEach(b=>{b.disabled=true;if(b.dataset.v===it.a)b.classList.add('ok')});
+  if(!right)btn.classList.add('no');
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  card.insertAdjacentHTML('beforeend',`<div class="fb ${right?'ok':'no'}"><strong>${right?pick(OK):pick(NO)}</strong>${it.e}</div>
+  <button class="next" id="next">${idx<order.length-1?'下一題 →':'看成績'}</button>`);
+  const n=document.getElementById('next');n.addEventListener('click',()=>{idx++;idx<order.length?show():end()});n.focus();
+  renderDots();
+}
+function end(){
+  const s=res.filter(Boolean).length,t=order.length,st=Math.round(s/t*5);
+  const msg=s===t?"全部答對！你是巴洛克小達人！":s>=t*0.7?"很棒！巴洛克音樂你已經很懂了！":"再看一次影片，下次一定更好！";
+  card.innerHTML=`<div class="lid"><div class="qnum">挑戰完成</div><p class="q">你的成績</p></div>
+  <div class="end"><div class="score">${s} / ${t}</div><div class="stars" aria-label="${st} 顆星">${"★".repeat(st)}${"☆".repeat(5-st)}</div><p>${msg}</p>
+  <button class="next" id="again" style="margin:0">再玩一次</button></div>`;
+  document.getElementById('again').addEventListener('click',start);
+  idx=-1;renderDots();
+}
+start();
+</script>
+
+<a href="./" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#3b2a1a;color:#fff;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;text-decoration:none;opacity:.88;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回首頁</a><!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body></html>

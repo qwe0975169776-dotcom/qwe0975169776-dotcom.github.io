@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>古典魔力客 EP07：舒伯特藝術歌曲大闖關</title>
+<style>
+  :root {
+    --bg-1: #EEF8FF;
+    --bg-2: #D8EEFF;
+    --primary: #1D70B8;
+    --primary-dark: #134F85;
+    --secondary: #E76F51;
+    --secondary-light: #FFF1ED;
+    --accent: #2A9D8F;
+    --success: #2A9D8F;
+    --success-bg: #E6F7F5;
+    --error: #E63946;
+    --error-bg: #FDECEE;
+    --text: #1E293B;
+    --muted: #546478;
+    --card: #FFFFFF;
+    --shadow: 0 8px 24px rgba(29, 112, 184, 0.14);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px 32px;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 3px solid #A8D5FA;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title {
+    font-size: 1.45rem;
+    font-weight: 900;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pill {
+    background: var(--secondary-light);
+    color: var(--secondary);
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  .sound-btn {
+    border: 2px solid #D0E1F2;
+    background: #FFF;
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .sound-btn:active { transform: scale(0.95); }
+
+  /* Progress */
+  .progress-wrap {
+    width: 100%;
+    height: 14px;
+    background: rgba(255,255,255,0.88);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38BDF8, #1D70B8);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Main Card */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Start Screen */
+  .hero {
+    text-align: center;
+    padding: 16px 8px;
+  }
+
+  .hero-icon {
+    font-size: 4.5rem;
+    line-height: 1;
+    margin-bottom: 12px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+  }
+
+  .hero p {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+
+  .stage-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .stage-box {
+    background: #F4FAFF;
+    border: 2px solid #BEE0FC;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+  }
+
+  .stage-box strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+
+  .stage-box span {
+    font-size: 1.05rem;
+    color: var(--muted);
+  }
+
+  /* Buttons */
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--primary), #2B8AE2);
+    color: #FFF;
+    border: none;
+    border-radius: 18px;
+    padding: 16px 36px;
+    font-size: 1.35rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--primary-dark);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  .btn-main:hover { filter: brightness(1.04); }
+  .btn-main:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: var(--secondary);
+    box-shadow: 0 6px 0 #B84A30;
+  }
+  .btn-secondary:active { box-shadow: 0 2px 0 #B84A30; }
+
+  /* Quiz Stage */
+  .stage-tag {
+    display: inline-block;
+    background: #E0F2FE;
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .q-text {
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.5;
+    margin: 0 0 22px;
+    color: var(--text);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: 3px solid #D8E2F0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.18s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #EDF6FF;
+    border-color: var(--primary);
+    transform: translateX(4px);
+  }
+
+  .opt-label {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+  }
+
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14534B;
+    animation: pop 0.4s ease;
+  }
+
+  .opt-btn.correct .opt-label { background: var(--success); }
+
+  .opt-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #8A1822;
+    animation: shake 0.35s ease;
+  }
+
+  .opt-btn.wrong .opt-label { background: var(--error); }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .feedback-box {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    font-size: 1.18rem;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+    color: #14534B;
+  }
+  .feedback-box.no {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+    color: #8A1822;
+  }
+
+  .next-wrap {
+    margin-top: 20px;
+    text-align: right;
+  }
+
+  /* Match Stage */
+  .match-tip {
+    background: #FFF4EC;
+    border-left: 6px solid var(--secondary);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 1.12rem;
+    color: #7C2D12;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 680px) {
+    .match-board {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .match-col-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+
+  .drag-list, .drop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .drag-card {
+    background: linear-gradient(135deg, #E0F2FE, #BAE6FD);
+    border: 3px solid #38BDF8;
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #0C4A6E;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+
+  .drag-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(29, 112, 184, 0.18);
+  }
+
+  .drag-card.selected {
+    border-color: var(--secondary);
+    background: #FFE5DD;
+    color: #8A2C17;
+    box-shadow: 0 0 0 4px rgba(231, 111, 81, 0.25);
+  }
+
+  .drag-card.matched {
+    opacity: 0.38;
+    pointer-events: none;
+    text-decoration: line-through;
+  }
+
+  .drop-zone {
+    background: #F8FAFC;
+    border: 3px dashed #B8C7DE;
+    border-radius: 16px;
+    padding: 14px 16px;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .drop-zone.over {
+    background: #E0F2FE;
+    border-color: var(--primary);
+    border-style: solid;
+    transform: scale(1.02);
+  }
+
+  .drop-zone.matched {
+    background: var(--success-bg);
+    border: 3px solid var(--success);
+    cursor: default;
+  }
+
+  .drop-zone.wrong-flash {
+    background: var(--error-bg);
+    border-color: var(--error);
+    animation: shake 0.35s ease;
+  }
+
+  .drop-desc {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .drop-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--success);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .floating-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.92;
+    transform: scale(1.05);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+  }
+
+  /* Result Screen */
+  .result-box {
+    text-align: center;
+    padding: 14px 10px;
+  }
+
+  .trophy {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: pop 0.7s ease;
+  }
+
+  .score-big {
+    font-size: 3.4rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 6px 0 12px;
+  }
+
+  .comment-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 auto 24px;
+    max-width: 540px;
+    line-height: 1.6;
+  }
+
+  .score-breakdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .bd-item {
+    background: #F4FAFF;
+    border: 2px solid #BEE0FC;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+
+  /* Confetti Canvas */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-badge">古典魔力客 EP07</span>
+      <h1 class="brand-title">舒伯特藝術歌曲大闖關</h1>
+    </div>
+    <div class="hud">
+      <div class="pill" id="scorePill">得分：0 / 120</div>
+      <button class="sound-btn" id="soundBtn" type="button">🔊 音效開</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main class="card">
+    <!-- 開始畫面 -->
+    <section class="screen active" id="startScreen">
+      <div class="hero">
+        <div class="hero-icon">🎵</div>
+        <h2>說不出來，就唱吧！</h2>
+        <p>歡迎來到 19 世紀的浪漫時期！準備好和魔力客一起認識「藝術歌曲之王」舒伯特了嗎？完成下面兩個關卡，看看你能拿幾分！</p>
+        <div class="stage-preview">
+          <div class="stage-box">
+            <strong>第一關：藝術歌曲快問快答</strong>
+            <span>共有 6 題選擇題，每題 10 分，答對有驚喜鼓勵喔！</span>
+          </div>
+          <div class="stage-box">
+            <strong>第二關：名曲特色配對趣</strong>
+            <span>共有 6 組配對卡片，把歌曲與音樂畫面拖曳或點選配對！</span>
+          </div>
+        </div>
+        <button class="btn-main" id="startBtn" type="button">開始闖關 🚀</button>
+      </div>
+    </section>
+
+    <!-- 第一關：選擇題 -->
+    <section class="screen" id="quizScreen">
+      <div class="stage-tag" id="quizCounter">第一關：選擇題 1 / 6</div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="quizFeedback"></div>
+      <div class="next-wrap">
+        <button class="btn-main btn-secondary" id="nextQBtn" type="button" style="display:none;">下一題 ➔</button>
+      </div>
+    </section>
+
+    <!-- 第二關：拖曳配對 -->
+    <section class="screen" id="matchScreen">
+      <div class="stage-tag" id="matchCounter">第二關：拖曳配對（已完成 0 / 6 組）</div>
+      <div class="match-tip">
+        💡 <strong>玩法說明：</strong>把左邊的藍色卡片「拖曳」到右邊對應的格子裡！使用平板也可以先「點選左邊卡片」，再「點選右邊格子」配對喔。
+      </div>
+      <div class="match-board">
+        <div>
+          <h3 class="match-col-title">🎼 音樂關鍵字</h3>
+          <div class="drag-list" id="dragList"></div>
+        </div>
+        <div>
+          <h3 class="match-col-title">✨ 特色與音樂畫面</h3>
+          <div class="drop-list" id="dropList"></div>
+        </div>
+      </div>
+      <div class="feedback-box" id="matchFeedback"></div>
+    </section>
+
+    <!-- 結算畫面 -->
+    <section class="screen" id="resultScreen">
+      <div class="result-box">
+        <div class="trophy" id="trophyIcon">🏆</div>
+        <h2>闖關完成！</h2>
+        <div class="score-big" id="finalScore">0 分</div>
+        <p class="comment-text" id="finalComment"></p>
+        <div class="score-breakdown">
+          <div class="bd-item" id="bdQuiz">第一關：0 / 60 分</div>
+          <div class="bd-item" id="bdMatch">第二關：0 / 60 分</div>
+        </div>
+        <button class="btn-main" id="replayBtn" type="button">再玩一次 🔄</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>製作者 Alex Wang</footer>
+</div>
+
+<script>
+const quizData = [
+  {
+    q: "19 世紀的音樂進入了哪一個重視個人情感、常與詩詞結合的新時期？",
+    options: ["巴洛克時期", "浪漫時期", "石器時代", "未來時期"],
+    answer: 1,
+    reason: "19 世紀進入浪漫時期，作曲家重視自我表達，也常將詩詞與音樂結合。"
+  },
+  {
+    q: "舒伯特在短短 32 年的人生中寫了超過 600 首藝術歌曲，被大家尊稱為什麼？",
+    options: ["交響曲之父", "音樂神童", "藝術歌曲之王", "鋼琴詩人"],
+    answer: 2,
+    reason: "舒伯特被稱為源源不絕的旋律製造機，是著名的「藝術歌曲之王」。"
+  },
+  {
+    q: "傳統藝術歌曲「一人一琴」的特色，是指什麼樣的演出組合？",
+    options: ["一位獨唱加上一台鋼琴", "一位小提琴手加上一台大鼓", "一百個人合唱加上管弦樂團", "只有鋼琴獨奏沒有唱歌"],
+    answer: 0,
+    reason: "傳統藝術歌曲是由一位獨唱者搭配鋼琴伴奏，鋼琴也負責寫景與寫情緒喔！"
+  },
+  {
+    q: "在舒伯特的《鱒魚》裡，鋼琴右手的旋律最像什麼畫面？",
+    options: ["打雷和閃電", "清澈小河的流水聲與鱒魚游泳跳躍", "馬車在石頭路上狂奔", "鐘樓上的大鐘響起來"],
+    answer: 1,
+    reason: "右手輕快的旋律象徵清澈小河的流水聲，以及鱒魚在水中游泳跳躍。"
+  },
+  {
+    q: "《魔王》這首歌曲裡一共有幾個角色，而且全部由同一個人演唱？",
+    options: ["2 個", "3 個", "4 個（說書人、爸爸、小孩、魔王）", "5 個"],
+    answer: 2,
+    reason: "《魔王》有說書人、爸爸、小孩與魔王 4 個角色，全由同一位歌手分飾四角！"
+  },
+  {
+    q: "在《魔王》裡，鋼琴不斷重複的急促節奏，聽起來最像什麼聲音？",
+    options: ["小鳥唱歌聲", "海浪拍打聲", "趕路的馬蹄聲", "時鐘滴答聲"],
+    answer: 2,
+    reason: "鋼琴用急促的音型模仿趕路的馬蹄聲，讓人有喘不過氣的緊張感！"
+  }
+];
+
+const matchPairs = [
+  { id: "m1", left: "舒伯特", right: "藝術歌曲之王，寫了超過 600 首藝術歌曲" },
+  { id: "m2", left: "一人一琴", right: "獨唱加上鋼琴伴奏的傳統藝術歌曲" },
+  { id: "m3", left: "《野玫瑰》", right: "歌德的詩作，旋律簡樸自然" },
+  { id: "m4", left: "《鱒魚》", right: "描寫小河流水、魚兒跳躍與釣客的故事" },
+  { id: "m5", left: "《魔王》的馬蹄聲", right: "鋼琴營造出趕路、喘不過氣的緊張氣氛" },
+  { id: "m6", left: "《魔王》的小孩", right: "音域一次比一次高，表現出害怕的心情" }
+];
+
+let soundOn = true;
+let audioCtx = null;
+let currentQ = 0;
+let quizScore = 0;
+let matchScore = 0;
+let matchedCount = 0;
+let wrongAttempts = {};
+let selectedId = null;
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === "ok") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      osc.start(now);
+      osc.stop(now + 0.42);
+    } else {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+  } catch (e) {}
+}
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function launchConfetti(count = 45) {
+  const colors = ["#1D70B8", "#38BDF8", "#2A9D8F", "#E76F51", "#FFD166", "#EF476F"];
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: window.innerWidth * (0.2 + Math.random() * 0.6),
+      y: window.innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 9 - 3,
+      size: 7 + Math.random() * 7,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.25,
+      life: 75 + Math.random() * 35
+    });
+  }
+  if (!confettiRunning) animateConfetti();
+}
+
+let confettiRunning = false;
+function animateConfetti() {
+  confettiRunning = true;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.28;
+    p.rot += p.vr;
+    p.life--;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+    ctx.restore();
+  }
+  if (particles.length > 0) {
+    requestAnimationFrame(animateConfetti);
+  } else {
+    confettiRunning = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function updateHUD() {
+  document.getElementById("scorePill").textContent = `得分：${quizScore + matchScore} / 120`;
+  const totalSteps = quizData.length + matchPairs.length;
+  const doneSteps = Math.min(currentQ, quizData.length) + matchedCount;
+  document.getElementById("progressBar").style.width = `${Math.round((doneSteps / totalSteps) * 100)}%`;
+}
+
+document.getElementById("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  document.getElementById("soundBtn").textContent = soundOn ? "🔊 音效開" : "🔇 音效關";
+});
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("replayBtn").addEventListener("click", startGame);
+
+function startGame() {
+  currentQ = 0;
+  quizScore = 0;
+  matchScore = 0;
+  matchedCount = 0;
+  wrongAttempts = {};
+  selectedId = null;
+  updateHUD();
+  showScreen("quizScreen");
+  renderQuestion();
+}
+
+const labels = ["A", "B", "C", "D"];
+
+function renderQuestion() {
+  const item = quizData[currentQ];
+  document.getElementById("quizCounter").textContent = `第一關：選擇題 ${currentQ + 1} / ${quizData.length}`;
+  document.getElementById("qText").textContent = item.q;
+
+  const grid = document.getElementById("optionsGrid");
+  grid.innerHTML = "";
+  const fb = document.getElementById("quizFeedback");
+  fb.className = "feedback-box";
+  fb.innerHTML = "";
+  document.getElementById("nextQBtn").style.display = "none";
+
+  item.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+    btn.innerHTML = `<span class="opt-label">${labels[idx]}</span><span>${opt}</span>`;
+    btn.addEventListener("click", () => handleAnswer(idx, btn));
+    grid.appendChild(btn);
+  });
+}
+
+function handleAnswer(idx, clickedBtn) {
+  const item = quizData[currentQ];
+  const allBtns = document.querySelectorAll(".opt-btn");
+  allBtns.forEach(b => (b.disabled = true));
+
+  const fb = document.getElementById("quizFeedback");
+  if (idx === item.answer) {
+    clickedBtn.classList.add("correct");
+    quizScore += 10;
+    playTone("ok");
+    launchConfetti(32);
+    fb.className = "feedback-box ok show";
+    fb.innerHTML = `<strong>🎉 答對了！太厲害了！</strong><br>${item.reason}`;
+  } else {
+    clickedBtn.classList.add("wrong");
+    allBtns[item.answer].classList.add("correct");
+    playTone("no");
+    fb.className = "feedback-box no show";
+    fb.innerHTML = `<strong>💡 差一點點！正確答案是「${item.options[item.answer]}」</strong><br>${item.reason}`;
+  }
+
+  currentQ++;
+  updateHUD();
+
+  const nextBtn = document.getElementById("nextQBtn");
+  nextBtn.textContent = currentQ < quizData.length ? "下一題 ➔" : "進入第二關：配對趣 ➔";
+  nextBtn.style.display = "inline-flex";
+}
+
+document.getElementById("nextQBtn").addEventListener("click", () => {
+  if (currentQ < quizData.length) {
+    renderQuestion();
+  } else {
+    initMatchStage();
+  }
+});
+
+function initMatchStage() {
+  showScreen("matchScreen");
+  matchedCount = 0;
+  selectedId = null;
+  wrongAttempts = {};
+  document.getElementById("matchCounter").textContent = `第二關：拖曳配對（已完成 0 / ${matchPairs.length} 組）`;
+  const fb = document.getElementById("matchFeedback");
+  fb.className = "feedback-box";
+  fb.innerHTML = "";
+
+  const dragList = document.getElementById("dragList");
+  const dropList = document.getElementById("dropList");
+  dragList.innerHTML = "";
+  dropList.innerHTML = "";
+
+  const leftItems = shuffle(matchPairs);
+  const rightItems = shuffle(matchPairs);
+
+  leftItems.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "drag-card";
+    el.dataset.id = item.id;
+    el.innerHTML = `<span>${item.left}</span><span>⠿</span>`;
+    setupPointerDrag(el, item.id);
+    dragList.appendChild(el);
+  });
+
+  rightItems.forEach(item => {
+    const zone = document.createElement("div");
+    zone.className = "drop-zone";
+    zone.dataset.id = item.id;
+    zone.innerHTML = `<div class="drop-desc">${item.right}</div>`;
+    zone.addEventListener("click", () => {
+      if (selectedId && !zone.classList.contains("matched")) {
+        checkMatch(selectedId, zone);
+      }
+    });
+    dropList.appendChild(zone);
+  });
+}
+
+function selectCard(id) {
+  document.querySelectorAll(".drag-card").forEach(c => c.classList.remove("selected"));
+  if (selectedId === id) {
+    selectedId = null;
+    return;
+  }
+  selectedId = id;
+  const card = document.querySelector(`.drag-card[data-id="${id}"]`);
+  if (card && !card.classList.contains("matched")) {
+    card.classList.add("selected");
+  }
+}
+
+function setupPointerDrag(el, id) {
+  let startX = 0, startY = 0;
+  let dragging = false;
+  let ghost = null;
+  let lastZone = null;
+
+  el.addEventListener("pointerdown", e => {
+    if (el.classList.contains("matched")) return;
+    startX = e.clientX;
+    startY = e.clientY;
+    dragging = false;
+    el.setPointerCapture(e.pointerId);
+
+    const onMove = ev => {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (!dragging && Math.hypot(dx, dy) > 8) {
+        dragging = true;
+        selectedId = id;
+        document.querySelectorAll(".drag-card").forEach(c => c.classList.remove("selected"));
+        el.classList.add("selected");
+
+        ghost = el.cloneNode(true);
+        ghost.classList.add("floating-ghost");
+        ghost.style.width = `${el.offsetWidth}px`;
+        document.body.appendChild(ghost);
+      }
+      if (dragging && ghost) {
+        ghost.style.left = `${ev.clientX - ghost.offsetWidth / 2}px`;
+        ghost.style.top = `${ev.clientY - ghost.offsetHeight / 2}px`;
+
+        ghost.style.display = "none";
+        const under = document.elementFromPoint(ev.clientX, ev.clientY);
+        ghost.style.display = "";
+
+        const zone = under ? under.closest(".drop-zone") : null;
+        if (lastZone && lastZone !== zone) lastZone.classList.remove("over");
+        if (zone && !zone.classList.contains("matched")) {
+          zone.classList.add("over");
+          lastZone = zone;
+        } else {
+          lastZone = null;
+        }
+      }
+    };
+
+    const onUp = ev => {
+      el.releasePointerCapture(ev.pointerId);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+
+      if (ghost) {
+        ghost.remove();
+        ghost = null;
+      }
+      if (lastZone) {
+        lastZone.classList.remove("over");
+        checkMatch(id, lastZone);
+        lastZone = null;
+      } else if (!dragging) {
+        selectCard(id);
+      }
+      dragging = false;
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+  });
+}
+
+function checkMatch(dragId, zone) {
+  const targetId = zone.dataset.id;
+  const card = document.querySelector(`.drag-card[data-id="${dragId}"]`);
+  const fb = document.getElementById("matchFeedback");
+
+  if (dragId === targetId) {
+    const pair = matchPairs.find(p => p.id === dragId);
+    zone.classList.add("matched");
+    zone.innerHTML = `<span class="drop-badge">✓ ${pair.left}</span><div class="drop-desc">${pair.right}</div>`;
+    if (card) {
+      card.classList.remove("selected");
+      card.classList.add("matched");
+    }
+    selectedId = null;
+    matchedCount++;
+    const pts = wrongAttempts[dragId] ? 5 : 10;
+    matchScore += pts;
+    playTone("ok");
+    launchConfetti(26);
+    fb.className = "feedback-box ok show";
+    fb.innerHTML = `<strong>✨ 配對成功！</strong>「${pair.left}」就是「${pair.right}」！（+${pts} 分）`;
+
+    document.getElementById("matchCounter").textContent = `第二關：拖曳配對（已完成 ${matchedCount} / ${matchPairs.length} 組）`;
+    updateHUD();
+
+    if (matchedCount === matchPairs.length) {
+      setTimeout(showResult, 1100);
+    }
+  } else {
+    wrongAttempts[dragId] = true;
+    zone.classList.add("wrong-flash");
+    playTone("no");
+    setTimeout(() => zone.classList.remove("wrong-flash"), 450);
+    fb.className = "feedback-box no show";
+    fb.innerHTML = `<strong>🤔 再想想看喔！</strong>這張卡片和這句描述不太一樣，換一個試試看！`;
+  }
+}
+
+function showResult() {
+  showScreen("resultScreen");
+  const total = quizScore + matchScore;
+  document.getElementById("finalScore").textContent = `${total} / 120 分`;
+  document.getElementById("bdQuiz").textContent = `第一關：${quizScore} / 60 分`;
+  document.getElementById("bdMatch").textContent = `第二關：${matchScore} / 60 分`;
+
+  let icon = "🌟";
+  let comment = "";
+  if (total >= 110) {
+    icon = "🏆";
+    comment = "太厲害了！你是超級舒伯特小專家，完全聽懂藝術歌曲的魅力了！";
+    launchConfetti(90);
+  } else if (total >= 80) {
+    icon = "🎶";
+    comment = "表現超棒！你已經很熟悉《野玫瑰》、《鱒魚》和《魔王》囉！";
+    launchConfetti(60);
+  } else {
+    icon = "💪";
+    comment = "很棒的嘗試！再玩一次，一定會更熟悉舒伯特的藝術歌曲！";
+  }
+  document.getElementById("trophyIcon").textContent = icon;
+  document.getElementById("finalComment").textContent = comment;
+}
+</script>
+<a href="./" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#3b2a1a;color:#fff;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;text-decoration:none;opacity:.88;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回首頁</a><!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body>
+</html>

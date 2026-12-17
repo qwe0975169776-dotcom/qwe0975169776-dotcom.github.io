@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>巴洛克大明星闖關 EP02</title>
+<style>
+  :root {
+    --stage-deep: #1e2749;
+    --stage-mid: #2b3a67;
+    --gold: #d49a2a;
+    --gold-bright: #f4c95d;
+    --gold-soft: #fff5d6;
+    --burgundy: #9e2a3b;
+    --bg: #fdf8ee;
+    --card: #ffffff;
+    --ink: #22223b;
+    --muted: #5c5f77;
+    --line: #e6dac3;
+    --ok: #1f8a5b;
+    --ok-bg: #e3f7ec;
+    --bad: #c9382e;
+    --bad-bg: #fdeae8;
+    --shadow: 0 8px 24px rgba(30, 39, 73, 0.10);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 舞台頂部 */
+  header.stage {
+    background: linear-gradient(135deg, var(--stage-deep) 0%, var(--stage-mid) 60%, #3b4d82 100%);
+    color: #fff9ec;
+    padding: 20px 18px 26px;
+    border-bottom: 5px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header.stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 0%, rgba(244, 201, 93, 0.25), transparent 50%),
+                radial-gradient(circle at 85% 10%, rgba(244, 201, 93, 0.2), transparent 45%);
+    pointer-events: none;
+  }
+
+  .head-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .show-tag {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+  }
+
+  h1 {
+    margin: 2px 0 0;
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+  }
+
+  .score-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 2px solid var(--gold-bright);
+    color: #fff9ec;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .acts {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .act-pill {
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 249, 236, 0.45);
+    color: rgba(255, 249, 236, 0.78);
+    font-weight: 600;
+  }
+
+  .act-pill.on {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    color: var(--stage-deep);
+    font-weight: 800;
+  }
+
+  .act-pill.done {
+    background: rgba(31, 138, 91, 0.35);
+    border-color: #7ee2b8;
+    color: #ffffff;
+  }
+
+  /* 主內容區 */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 16px 36px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .eyebrow {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: clamp(23px, 4vw, 30px);
+    color: var(--stage-deep);
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0 0 14px;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 12px 28px;
+    border-radius: 14px;
+    background: var(--burgundy);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 4px 0 #6e1a26;
+  }
+
+  .btn:hover {
+    background: #b53245;
+  }
+
+  .btn.gold {
+    background: var(--gold);
+    color: #1e2749;
+    box-shadow: 0 4px 0 #a17118;
+  }
+
+  .btn.gold:hover {
+    background: var(--gold-bright);
+  }
+
+  .btn.ghost {
+    background: #f5efe2;
+    color: var(--ink);
+    border: 2px solid var(--line);
+    box-shadow: none;
+  }
+
+  /* 序幕介紹卡 */
+  .intro-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .intro-box {
+    background: var(--gold-soft);
+    border: 2px solid #f0d799;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .intro-box strong {
+    display: block;
+    font-size: 20px;
+    color: var(--stage-deep);
+    margin-bottom: 4px;
+  }
+
+  /* 第一關：選擇題 */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 12px;
+    background: #ede4d3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--burgundy));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .q-text {
+    font-size: clamp(21px, 3.6vw, 26px);
+    font-weight: 800;
+    color: var(--stage-deep);
+    margin: 8px 0 18px;
+    line-height: 1.45;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #faf6ed;
+    border: 2.5px solid var(--line);
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-label {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--stage-mid);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #125236;
+  }
+
+  .opt-btn.correct .opt-label {
+    background: var(--ok);
+  }
+
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    color: #7d1e17;
+  }
+
+  .opt-btn.wrong .opt-label {
+    background: var(--bad);
+  }
+
+  .feedback {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+    animation: popIn 0.32s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  .feedback.ok {
+    background: var(--ok-bg);
+    border: 2px solid var(--ok);
+    color: #125236;
+  }
+
+  .feedback.bad {
+    background: var(--bad-bg);
+    border: 2px solid var(--bad);
+    color: #7d1e17;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.92); }
+    70% { transform: scale(1.03); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* 鼓勵彩帶動畫 */
+  .burst-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .confetti {
+    position: absolute;
+    font-size: 28px;
+    animation: floatBurst 1s ease-out forwards;
+  }
+
+  @keyframes floatBurst {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.7) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rot)); }
+  }
+
+  /* 第二關：拖曳配對 */
+  .drag-tip {
+    background: #eef4ff;
+    border: 2px solid #c5d9ff;
+    color: #1e3a6e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .bank-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .chip-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 70px;
+    padding: 14px;
+    background: #faf5e8;
+    border: 2.5px dashed var(--gold);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: var(--stage-mid);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 19px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 0 3px 0 var(--stage-deep);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  }
+
+  .chip:hover {
+    background: #394d85;
+  }
+
+  .chip.selected {
+    background: var(--burgundy);
+    box-shadow: 0 0 0 4px var(--gold-bright);
+    transform: scale(1.05);
+  }
+
+  .chip.dragging-source {
+    opacity: 0.35;
+  }
+
+  .chip-ghost {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 12px 28px rgba(30, 39, 73, 0.32);
+    opacity: 0.96;
+  }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 190px) 1fr;
+    gap: 14px;
+    align-items: center;
+    background: #fffdf8;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .match-row.over {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .match-row.row-ok {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+
+  .match-row.row-bad {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+  }
+
+  .drop-slot {
+    min-height: 54px;
+    border-radius: 12px;
+    border: 2px dashed #c8b89a;
+    background: #f8f3e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    color: #96876d;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .drop-slot.filled {
+    border-style: solid;
+    border-color: transparent;
+    background: transparent;
+    padding: 0;
+  }
+
+  .match-desc {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .match-ans-note {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--bad);
+  }
+
+  /* 結算畫面 */
+  .result-center {
+    text-align: center;
+    padding: 12px 6px;
+  }
+
+  .stars {
+    font-size: 48px;
+    letter-spacing: 8px;
+    margin: 8px 0;
+  }
+
+  .big-score {
+    font-size: clamp(44px, 8vw, 64px);
+    font-weight: 900;
+    color: var(--burgundy);
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .result-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+  }
+
+  .stat-pill {
+    background: var(--gold-soft);
+    border: 2px solid #ecd28e;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-weight: 800;
+    color: var(--stage-deep);
+    font-size: 18px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 16px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    border-top: 1px solid var(--line);
+    background: #f7f0e2;
+  }
+
+  @media (max-width: 600px) {
+    .match-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .drop-slot {
+      min-height: 50px;
+    }
+    .card {
+      padding: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="stage">
+  <div class="head-inner">
+    <div class="head-top">
+      <div>
+        <div class="show-tag">古典魔力客 EP02《初代明星的誕生》</div>
+        <h1>巴洛克大明星闖關</h1>
+      </div>
+      <div class="score-badge" id="topScore">目前得分：0 分</div>
+    </div>
+    <div class="acts" id="actBar">
+      <span class="act-pill on" data-act="intro">序幕</span>
+      <span class="act-pill" data-act="quiz">第一關：選擇題</span>
+      <span class="act-pill" data-act="match">第二關：拖曳配對</span>
+      <span class="act-pill" data-act="result">謝幕領獎</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 序幕 -->
+  <section id="screen-intro" class="screen active">
+    <div class="card">
+      <div class="eyebrow">WELCOME TO THE STAGE</div>
+      <h2>歡迎來到巴洛克音樂廳！</h2>
+      <p>想當巴洛克時代的大明星嗎？江老師和魔力客準備了兩個音樂關卡，考考你對<strong>協奏曲</strong>、<strong>巴洛克小提琴</strong>和<strong>音樂之父巴哈</strong>的認識！</p>
+      <div class="intro-list">
+        <div class="intro-box">
+          <strong>第一關：選擇題闖關</strong>
+          共 6 題，每次出現一題，每題 10 分！答對會有歡呼動畫喔！
+        </div>
+        <div class="intro-box">
+          <strong>第二關：拖曳配對</strong>
+          共 6 組配對，把名詞拖進正確的格子裡，每組 10 分！
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn gold" id="btnStart">開始闖關 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第一關：選擇題 -->
+  <section id="screen-quiz" class="screen">
+    <div class="card">
+      <div class="progress-wrap">
+        <span class="eyebrow" id="qCounter" style="margin:0;">第 1 題 / 共 6 題</span>
+        <div class="progress-bar"><div class="progress-fill" id="qProgress"></div></div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <div class="btn-row" id="qNextWrap" style="display:none;">
+        <button class="btn" id="btnNextQ">下一題 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二關：拖曳配對 -->
+  <section id="screen-match" class="screen">
+    <div class="card">
+      <div class="eyebrow">LEVEL 2 · 黃金搭檔配配看</div>
+      <h2>把名詞放進正確的說明格子裡</h2>
+      <div class="drag-tip">操作方式：用<strong>手指或滑鼠拖曳</strong>藍色卡片到虛線格子裡；也可以先<strong>點一下卡片，再點一下格子</strong>喔！</div>
+
+      <div class="bank-title">名詞卡片區（點已放入的卡片可放回這裡）</div>
+      <div class="chip-bank" id="chipBank"></div>
+
+      <div class="match-grid" id="matchGrid"></div>
+
+      <div class="feedback" id="matchFeedback"></div>
+
+      <div class="btn-row">
+        <button class="btn gold" id="btnCheckMatch">檢查答案 ✓</button>
+        <button class="btn ghost" id="btnResetMatch">重新擺放</button>
+        <button class="btn" id="btnToResult" style="display:none;">看總成績 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結算 -->
+  <section id="screen-result" class="screen">
+    <div class="card result-center">
+      <div class="eyebrow">BRAVO! 闖關完成</div>
+      <h2 id="resTitle">恭喜完成巴洛克大明星挑戰！</h2>
+      <div class="stars" id="resStars">★★★</div>
+      <div class="big-score" id="resScore">120 分</div>
+      <p id="resComment" style="font-size:21px; font-weight:700;"></p>
+      <div class="result-breakdown">
+        <div class="stat-pill" id="statQuiz">第一關：0 / 60 分</div>
+        <div class="stat-pill" id="statMatch">第二關：0 / 60 分</div>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn gold" id="btnReplay">再玩一次 ↻</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="burst-layer" id="burstLayer"></div>
+
+<footer>製作者 Alex Wang</footer>
+
+<script>
+(function() {
+  const QUIZ_DATA = [
+    {
+      q: "巴洛克時期誕生了一種「一個主角樂器＋樂團配角」的音樂形式，叫什麼名字？",
+      options: ["協奏曲", "搖籃曲", "進行曲"],
+      answer: 0,
+      reason: "協奏曲有一個像明星的主角樂器（獨奏），搭配樂團配角（協奏）一起演奏。"
+    },
+    {
+      q: "協奏曲裡的「獨奏」和「協奏」在演奏時，最重要的是什麼？",
+      options: ["誰聲音大就聽誰的", "像對話一樣一唱一和、互相合作", "各自演奏，不用管別人"],
+      answer: 1,
+      reason: "如果全部同時搶話，觀眾會聽不懂；獨奏和協奏最重要的是彼此對話與合作。"
+    },
+    {
+      q: "巴洛克小提琴是用什麼做成琴弦，讓音色溫暖又細緻？",
+      options: ["塑膠線", "鐵絲", "牛或羊的腸子（羊腸弦）"],
+      answer: 2,
+      reason: "巴洛克小提琴用牛或羊的腸子做成羊腸弦，音色溫暖細緻。"
+    },
+    {
+      q: "巴洛克時期還沒有腮托和肩墊，小提琴家把琴放在哪裡支撐？",
+      options: ["鎖骨", "膝蓋", "頭頂"],
+      answer: 0,
+      reason: "當時還沒有發明腮托和肩墊，演奏者會直接靠在鎖骨上拉琴。"
+    },
+    {
+      q: "協奏曲裡反覆出現、像流行歌「副歌」一樣讓人朗朗上口的段落叫什麼？",
+      options: ["複奏樂段", "休息樂段", "自由樂段"],
+      answer: 0,
+      reason: "複奏樂段是特別寫給協奏樂團的旋律，會反覆出現並與獨奏交替演出。"
+    },
+    {
+      q: "關於「音樂之父」巴哈，哪一項是影片裡提到的？",
+      options: ["他只會拉小提琴，不會彈鍵盤", "他會彈管風琴，而且生了 20 個小孩", "他活在 21 世紀的現代"],
+      answer: 1,
+      reason: "影片介紹巴哈一輩子專注音樂、會彈管風琴，而且總共生了 20 個小孩。"
+    }
+  ];
+
+  const MATCH_DATA = [
+    { id: "solo", label: "獨奏", desc: "像大明星一樣的主角樂器" },
+    { id: "tutti", label: "協奏", desc: "像最佳搭檔一樣的樂團配角" },
+    { id: "ritornello", label: "複奏樂段", desc: "反覆出現，像流行歌的副歌" },
+    { id: "baroque_vln", label: "巴洛克小提琴", desc: "用羊腸弦，音色溫暖細緻、指板較短" },
+    { id: "modern_vln", label: "現代小提琴", desc: "用鋼弦或尼龍弦，音色明亮有力" },
+    { id: "bach", label: "巴哈", desc: "音樂之父，《雙小提琴協奏曲》作曲家" }
+  ];
+
+  let qIndex = 0;
+  let quizScore = 0;
+  let matchScore = 0;
+  let matchChecked = false;
+  let selectedChipId = null;
+
+  // 畫面切換
+  const screens = {
+    intro: document.getElementById("screen-intro"),
+    quiz: document.getElementById("screen-quiz"),
+    match: document.getElementById("screen-match"),
+    result: document.getElementById("screen-result")
+  };
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(k => screens[k].classList.toggle("active", k === name));
+    const order = ["intro", "quiz", "match", "result"];
+    const idx = order.indexOf(name);
+    document.querySelectorAll(".act-pill").forEach(pill => {
+      const pIdx = order.indexOf(pill.dataset.act);
+      pill.classList.toggle("on", pIdx === idx);
+      pill.classList.toggle("done", pIdx < idx);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateTopScore() {
+    document.getElementById("topScore").textContent = "目前得分：" + (quizScore + matchScore) + " 分";
+  }
+
+  // 歡呼動畫
+  function burstCelebration() {
+    const layer = document.getElementById("burstLayer");
+    const icons = ["🎵", "🎶", "⭐", "🎻", "✨", "👏"];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement("span");
+      el.className = "confetti";
+      el.textContent = icons[i % icons.length];
+      el.style.left = (20 + Math.random() * 60) + "vw";
+      el.style.top = (30 + Math.random() * 25) + "vh";
+      el.style.setProperty("--dx", (Math.random() * 260 - 130) + "px");
+      el.style.setProperty("--dy", (-80 - Math.random() * 180) + "px");
+      el.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1050);
+    }
+  }
+
+  // 第一關邏輯
+  const labels = ["A", "B", "C"];
+
+  function renderQuestion() {
+    const item = QUIZ_DATA[qIndex];
+    document.getElementById("qCounter").textContent = `第 ${qIndex + 1} 題 / 共 ${QUIZ_DATA.length} 題`;
+    document.getElementById("qProgress").style.width = `${(qIndex / QUIZ_DATA.length) * 100}%`;
+    document.getElementById("qText").textContent = item.q;
+
+    const optsEl = document.getElementById("qOptions");
+    optsEl.innerHTML = "";
+    const fb = document.getElementById("qFeedback");
+    fb.className = "feedback";
+    fb.textContent = "";
+    document.getElementById("qNextWrap").style.display = "none";
+
+    item.options.forEach((optText, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${optText}</span>`;
+      btn.addEventListener("click", () => handleAnswer(i));
+      optsEl.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(choice) {
+    const item = QUIZ_DATA[qIndex];
+    const btns = document.querySelectorAll("#qOptions .opt-btn");
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.answer) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+
+    const fb = document.getElementById("qFeedback");
+    if (choice === item.answer) {
+      quizScore += 10;
+      updateTopScore();
+      fb.className = "feedback ok show";
+      fb.innerHTML = `🎉 答對了！太棒了！<br>${item.reason}`;
+      burstCelebration();
+    } else {
+      fb.className = "feedback bad show";
+      fb.innerHTML = `💡 差一點點！正確答案是 <strong>（${labels[item.answer]}）${item.options[item.answer]}</strong>。<br>${item.reason}`;
+    }
+
+    document.getElementById("qProgress").style.width = `${((qIndex + 1) / QUIZ_DATA.length) * 100}%`;
+    const nextBtn = document.getElementById("btnNextQ");
+    nextBtn.textContent = qIndex < QUIZ_DATA.length - 1 ? "下一題 ▶" : "進入第二關：拖曳配對 ▶";
+    document.getElementById("qNextWrap").style.display = "flex";
+  }
+
+  document.getElementById("btnNextQ").addEventListener("click", () => {
+    if (qIndex < QUIZ_DATA.length - 1) {
+      qIndex++;
+      renderQuestion();
+    } else {
+      initMatchLevel();
+      showScreen("match");
+    }
+  });
+
+  // 第二關：拖曳 + 點擊配對
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function initMatchLevel() {
+    matchChecked = false;
+    selectedChipId = null;
+    const bank = document.getElementById("chipBank");
+    const grid = document.getElementById("matchGrid");
+    bank.innerHTML = "";
+    grid.innerHTML = "";
+
+    const fb = document.getElementById("matchFeedback");
+    fb.className = "feedback";
+    fb.textContent = "";
+    document.getElementById("btnCheckMatch").style.display = "inline-flex";
+    document.getElementById("btnResetMatch").style.display = "inline-flex";
+    document.getElementById("btnToResult").style.display = "none";
+
+    shuffle(MATCH_DATA).forEach(item => {
+      bank.appendChild(createChip(item));
+    });
+
+    shuffle(MATCH_DATA).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      row.dataset.expected = item.id;
+
+      const slot = document.createElement("div");
+      slot.className = "drop-slot";
+      slot.dataset.expected = item.id;
+      slot.textContent = "拖曳卡片到這裡";
+
+      slot.addEventListener("click", () => {
+        if (matchChecked) return;
+        if (selectedChipId) {
+          const chip = document.querySelector(`.chip[data-id="${selectedChipId}"]`);
+          if (chip) placeChipInSlot(chip, slot);
+          clearSelection();
+        }
+      });
+
+      const descWrap = document.createElement("div");
+      const desc = document.createElement("div");
+      desc.className = "match-desc";
+      desc.textContent = item.desc;
+      descWrap.appendChild(desc);
+
+      row.appendChild(slot);
+      row.appendChild(descWrap);
+      grid.appendChild(row);
+    });
+  }
+
+  function createChip(item) {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.dataset.id = item.id;
+    chip.textContent = item.label;
+    attachPointerDrag(chip);
+    return chip;
+  }
+
+  function clearSelection() {
+    selectedChipId = null;
+    document.querySelectorAll(".chip.selected").forEach(c => c.classList.remove("selected"));
+  }
+
+  function returnChipToBank(chip) {
+    const oldSlot = chip.parentElement;
+    document.getElementById("chipBank").appendChild(chip);
+    if (oldSlot && oldSlot.classList.contains("drop-slot")) {
+      oldSlot.classList.remove("filled");
+      oldSlot.textContent = "拖曳卡片到這裡";
+    }
+  }
+
+  function placeChipInSlot(chip, slot) {
+    const existing = slot.querySelector(".chip");
+    if (existing && existing !== chip) {
+      returnChipToBank(existing);
+    }
+    const prevParent = chip.parentElement;
+    slot.textContent = "";
+    slot.classList.add("filled");
+    slot.appendChild(chip);
+
+    if (prevParent && prevParent.classList.contains("drop-slot") && prevParent !== slot) {
+      prevParent.classList.remove("filled");
+      prevParent.textContent = "拖曳卡片到這裡";
+    }
+  }
+
+  // 同時支援平板觸控與電腦滑鼠的 Pointer Events 拖曳
+  function attachPointerDrag(chip) {
+    let startX = 0, startY = 0, isDragging = false, ghost = null, lastRow = null;
+
+    chip.addEventListener("pointerdown", (e) => {
+      if (matchChecked) return;
+      e.preventDefault();
+      startX = e.clientX;
+      startY = e.clientY;
+      isDragging = false;
+      chip.setPointerCapture(e.pointerId);
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (!isDragging && Math.hypot(dx, dy) > 8) {
+          isDragging = true;
+          clearSelection();
+          chip.classList.add("dragging-source");
+          ghost = chip.cloneNode(true);
+          ghost.classList.remove("dragging-source");
+          ghost.classList.add("chip-ghost");
+          document.body.appendChild(ghost);
+        }
+        if (isDragging && ghost) {
+          ghost.style.left = ev.clientX + "px";
+          ghost.style.top = ev.clientY + "px";
+
+          if (lastRow) lastRow.classList.remove("over");
+          const target = document.elementFromPoint(ev.clientX, ev.clientY);
+          const row = target ? target.closest(".match-row") : null;
+          if (row) {
+            row.classList.add("over");
+            lastRow = row;
+          } else {
+            lastRow = null;
+          }
+        }
+      };
+
+      const onUp = (ev) => {
+        chip.removeEventListener("pointermove", onMove);
+        chip.removeEventListener("pointerup", onUp);
+        chip.removeEventListener("pointercancel", onUp);
+
+        if (lastRow) {
+          lastRow.classList.remove("over");
+          lastRow = null;
+        }
+
+        if (isDragging) {
+          chip.classList.remove("dragging-source");
+          if (ghost) {
+            ghost.remove();
+            ghost = null;
+          }
+          const target = document.elementFromPoint(ev.clientX, ev.clientY);
+          const row = target ? target.closest(".match-row") : null;
+          const bank = target ? target.closest("#chipBank") : null;
+          if (row) {
+            const slot = row.querySelector(".drop-slot");
+            placeChipInSlot(chip, slot);
+          } else if (bank) {
+            returnChipToBank(chip);
+          }
+        } else {
+          // 短點擊行為：如果在格子內就退回卡片區；否則選取/取消選取
+          if (chip.parentElement.classList.contains("drop-slot")) {
+            returnChipToBank(chip);
+            clearSelection();
+          } else {
+            if (selectedChipId === chip.dataset.id) {
+              clearSelection();
+            } else {
+              clearSelection();
+              selectedChipId = chip.dataset.id;
+              chip.classList.add("selected");
+            }
+          }
+        }
+      };
+
+      chip.addEventListener("pointermove", onMove);
+      chip.addEventListener("pointerup", onUp);
+      chip.addEventListener("pointercancel", onUp);
+    });
+  }
+
+  document.getElementById("btnResetMatch").addEventListener("click", () => {
+    if (matchChecked) return;
+    initMatchLevel();
+  });
+
+  document.getElementById("btnCheckMatch").addEventListener("click", () => {
+    const rows = document.querySelectorAll("#matchGrid .match-row");
+    let emptyCount = 0;
+    rows.forEach(r => {
+      if (!r.querySelector(".drop-slot .chip")) emptyCount++;
+    });
+
+    const fb = document.getElementById("matchFeedback");
+    if (emptyCount > 0) {
+      fb.className = "feedback bad show";
+      fb.textContent = `還有 ${emptyCount} 個格子還沒放卡片喔！請全部放完再檢查。`;
+      return;
+    }
+
+    matchChecked = true;
+    clearSelection();
+    let rightCount = 0;
+
+    rows.forEach(r => {
+      const expected = r.dataset.expected;
+      const chip = r.querySelector(".drop-slot .chip");
+      if (chip.dataset.id === expected) {
+        rightCount++;
+        r.classList.add("row-ok");
+      } else {
+        r.classList.add("row-bad");
+        const correctItem = MATCH_DATA.find(m => m.id === expected);
+        const note = document.createElement("div");
+        note.className = "match-ans-note";
+        note.textContent = `正確配對：${correctItem.label}`;
+        r.querySelector(".match-desc").parentElement.appendChild(note);
+      }
+    });
+
+    matchScore = rightCount * 10;
+    updateTopScore();
+
+    if (rightCount === MATCH_DATA.length) {
+      fb.className = "feedback ok show";
+      fb.textContent = `🎉 全部配對成功！拿到滿分 ${matchScore} 分！`;
+      burstCelebration();
+    } else {
+      fb.className = "feedback bad show";
+      fb.textContent = `答對了 ${rightCount} / ${MATCH_DATA.length} 組，獲得 ${matchScore} 分！紅色格子已標出正確答案喔。`;
+    }
+
+    document.getElementById("btnCheckMatch").style.display = "none";
+    document.getElementById("btnResetMatch").style.display = "none";
+    document.getElementById("btnToResult").style.display = "inline-flex";
+  });
+
+  document.getElementById("btnToResult").addEventListener("click", () => {
+    const total = quizScore + matchScore;
+    document.getElementById("resScore").textContent = `${total} / 120 分`;
+    document.getElementById("statQuiz").textContent = `第一關選擇題：${quizScore} / 60 分`;
+    document.getElementById("statMatch").textContent = `第二關拖曳配對：${matchScore} / 60 分`;
+
+    let stars = "★☆☆";
+    let comment = "很棒的開始！再玩一次一定會更厲害喔！";
+    if (total >= 110) {
+      stars = "★★★";
+      comment = "太厲害了！你就是貨真價實的巴洛克大明星！";
+      burstCelebration();
+    } else if (total >= 80) {
+      stars = "★★☆";
+      comment = "表現超棒！你已經很懂協奏曲和巴洛克小提琴囉！";
+    }
+
+    document.getElementById("resStars").textContent = stars;
+    document.getElementById("resComment").textContent = comment;
+    showScreen("result");
+  });
+
+  function startGame() {
+    qIndex = 0;
+    quizScore = 0;
+    matchScore = 0;
+    updateTopScore();
+    renderQuestion();
+    showScreen("quiz");
+  }
+
+  document.getElementById("btnStart").addEventListener("click", startGame);
+  document.getElementById("btnReplay").addEventListener("click", startGame);
+})();
+</script>
+<a href="./" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#3b2a1a;color:#fff;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;text-decoration:none;opacity:.88;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回首頁</a><!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body>
+</html>

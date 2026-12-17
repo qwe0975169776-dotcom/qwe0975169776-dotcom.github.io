@@ -1,0 +1,431 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>莫札特旅行闖關 EP05</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: a night carriage journey — starry navy header with a dotted road, cream "travel ticket" card in the centre; stops = levels (出發 → 第一站 → 第二站 → 終點) */
+:root {
+  --curtain: #2b2f6b;
+  --curtain-deep: #12143a;
+  --gold: #b78a12;
+  --gold-soft: #f6e9bd;
+  --bg: #f3f2ec;
+  --card: #fffef9;
+  --ink: #1c1e33;
+  --muted: #5c5f78;
+  --line: #dcd8c8;
+  --ok: #2f7d4f;
+  --ok-bg: #e2f2e7;
+  --bad: #b23a2e;
+  --bad-bg: #fbe5e1;
+  --chip: #fff4d6;
+  --font-display: "LXGW WenKai TC", "Kaiti TC", "DFKai-SB", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --curtain: #3b3f8c; --curtain-deep: #0b0d26; --gold: #e0b452; --gold-soft: #3f3518;
+    --bg: #11121f; --card: #1b1d30; --ink: #f1ece0; --muted: #b5b9c6; --line: #353d50;
+    --ok: #7fd19c; --ok-bg: #1f3a29; --bad: #ff9a8a; --bad-bg: #47211c; --chip: #3b3020;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --curtain: #3b3f8c; --curtain-deep: #0b0d26; --gold: #e0b452; --gold-soft: #3f3518;
+  --bg: #11121f; --card: #1b1d30; --ink: #f1ece0; --muted: #b5b9c6; --line: #353d50;
+  --ok: #7fd19c; --ok-bg: #1f3a29; --bad: #ff9a8a; --bad-bg: #47211c; --chip: #3b3020;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 18px; line-height: 1.6; }
+header.stage {
+  background: linear-gradient(180deg, var(--curtain-deep), var(--curtain));
+  color: #fff6e6;
+  padding-block: 18px 22px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: 4px solid var(--gold);
+  position: relative;
+}
+header.stage::after { /* dotted carriage road */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top / 100% 3px no-repeat,
+    linear-gradient(90deg, var(--gold) 50%, transparent 0) 0 7px / 22px 3px repeat-x;
+  opacity: 0.85;
+}
+header.stage::before { /* twinkling stars */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1.6px 1.6px at 12% 30%, #fff8d6 98%, transparent),
+    radial-gradient(1.2px 1.2px at 28% 70%, #fff8d6 98%, transparent),
+    radial-gradient(2px 2px at 47% 22%, #ffe9a3 98%, transparent),
+    radial-gradient(1.3px 1.3px at 63% 58%, #fff8d6 98%, transparent),
+    radial-gradient(2.2px 2.2px at 82% 26%, #ffe9a3 98%, transparent),
+    radial-gradient(1.4px 1.4px at 93% 66%, #fff8d6 98%, transparent);
+  opacity: 0.9;
+}
+.head-inner { position: relative; max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.show { font-size: 14px; letter-spacing: 0.15em; opacity: 0.85; }
+h1 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 36px); margin: 0; line-height: 1.2; text-wrap: balance; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.act-pill { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,246,230,0.5); color: #fff6e6; opacity: 0.6; }
+.act-pill.on { background: var(--gold); border-color: var(--gold); color: #2a1a1c; opacity: 1; font-weight: 700; }
+.act-pill.done { opacity: 0.95; }
+main {
+  max-width: 760px; margin: 0 auto;
+  padding-block: 34px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 6px 20px rgba(20, 30, 60, 0.08); }
+.card + .card { margin-top: 16px; }
+.eyebrow { font-size: 14px; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; }
+h2 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 10px; line-height: 1.3; text-wrap: balance; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 16px; }
+button { font: inherit; cursor: pointer; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 10px 26px; border-radius: 12px; border: 0;
+  background: var(--curtain); color: #fff6e6; font-weight: 700; font-size: 19px;
+}
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.btn:focus-visible, .opt:focus-visible, .chip:focus-visible, .slot:focus-visible, .icon-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.program { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+.program div { border: 1px dashed var(--gold); border-radius: 10px; padding: 10px 14px; }
+.program b { font-family: var(--font-display); font-size: 20px; display: block; }
+
+/* Act I — quiz */
+.progress { display: flex; gap: 6px; margin-bottom: 14px; }
+.progress span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.progress span.ok { background: var(--ok); }
+.progress span.bad { background: var(--bad); }
+.progress span.now { background: var(--gold); }
+.qtext { font-size: 22px; font-weight: 700; margin: 4px 0 16px; line-height: 1.5; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  text-align: left; min-height: 56px; padding: 12px 16px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink); font-size: 19px;
+  display: flex; align-items: center; gap: 12px;
+}
+.opt .k { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--gold-soft); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.opt:hover:not(:disabled) { border-color: var(--gold); }
+.opt.ok { border-color: var(--ok); background: var(--ok-bg); }
+.opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+.opt:disabled { cursor: default; }
+.feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 17px; }
+.feedback.ok { background: var(--ok-bg); color: var(--ok); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+.feedback b { display: block; font-size: 19px; }
+.feedback span { color: var(--ink); }
+.next-row { margin-top: 16px; display: flex; justify-content: flex-end; }
+
+/* Act II — matching */
+.bank { display: flex; flex-wrap: wrap; gap: 10px; min-height: 60px; padding: 12px; border-radius: 12px; background: var(--gold-soft); margin-bottom: 16px; }
+.chip {
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--gold);
+  background: var(--chip); color: var(--ink); font-weight: 700; font-size: 19px; font-family: var(--font-display);
+}
+.chip.sel { background: var(--gold); color: #2a1a1c; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--gold); }
+.chip.ghost { position: fixed; pointer-events: none; z-index: 50; opacity: 0.9; transform: translate(-50%, -50%) rotate(-3deg); }
+.slots { display: grid; gap: 10px; }
+.slot {
+  display: grid; grid-template-columns: minmax(120px, 150px) 1fr; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 12px; border: 2px dashed var(--line); background: var(--card); color: var(--ink);
+  text-align: left; font-size: 18px; min-height: 64px;
+}
+.slot .drop { min-height: 44px; border-radius: 999px; border: 2px dashed var(--gold); display: grid; place-items: center; color: var(--muted); font-size: 15px; }
+.slot .drop.filled { border-style: solid; background: var(--chip); color: var(--ink); font-weight: 700; font-size: 19px; font-family: var(--font-display); }
+.slot.hover { border-color: var(--gold); background: var(--gold-soft); }
+.slot.ok { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+.slot.bad { border-style: solid; border-color: var(--bad); background: var(--bad-bg); }
+@media (max-width: 480px) { .slot { grid-template-columns: 1fr; } .slot .drop { order: 2; } }
+
+/* Curtain call */
+.stars { font-size: 52px; letter-spacing: 6px; color: var(--gold); line-height: 1; margin: 6px 0 12px; }
+.stars .off { color: var(--line); }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.score-grid div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.score-grid b { font-size: 30px; font-variant-numeric: tabular-nums; font-family: var(--font-display); }
+.review li { margin: 6px 0; }
+.icon-btn { background: transparent; border: 1px solid rgba(255,246,230,0.6); color: #fff6e6; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pop { animation: pop 0.35s ease-out; }
+  @keyframes pop { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+}
+</style>
+
+</head><body>
+<header class="stage">
+  <div class="head-inner">
+    <div>
+      <div class="show">古典魔力客 第五集・莫札特與小星星變奏曲</div>
+      <h1>莫札特旅行闖關</h1>
+    </div>
+    <div class="row">
+      <div class="acts" id="acts">
+        <span class="act-pill on">出發</span><span class="act-pill">第一站</span><span class="act-pill">第二站</span><span class="act-pill">終點</span>
+      </div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true">音效：開</button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+const QUESTIONS = [
+  { q: "莫札特第一次去旅行演出，是幾歲的時候？", a: ["6 歲", "16 歲", "25 歲"], why: "爸爸帶著他和姐姐，以「神童」的身分到各地演出。" },
+  { q: "十八世紀的人出遠門，主要坐什麼交通工具？", a: ["馬車", "火車", "飛機"], why: "莫札特的童年幾乎都在馬車上度過，那時的路大多是泥土路。" },
+  { q: "莫札特在旅途中怎麼練琴？", a: ["用攜帶型的鍵盤樂器", "用手機 App", "不練琴，只睡覺"], why: "爸爸在路上也會教功課，還帶著可以在馬車上練習的攜帶型鍵盤。" },
+  { q: "什麼是「變奏曲」？", a: ["用一個簡單的旋律做很多變化", "很多首不同的歌接在一起", "只用打擊樂器演奏的曲子"], why: "先出現主題，接下來每一段都用同一個旋律來做變化。" },
+  { q: "小星星變奏曲的主題，原本是什麼？", a: ["一首法國流行歌", "莫札特寫的兒歌", "一首德國國歌"], why: "旋律來自當時很流行的法國歌曲，作曲的人是誰已經不知道了，不是莫札特寫的喔。" },
+  { q: "同樣的旋律加了一點黑鍵，聽起來會怎樣？", a: ["有淡淡的憂愁", "變得更快樂", "完全沒有改變"], why: "這就是音樂的情緒魔法，魔力客聽到都想哭了。" },
+  { q: "莫札特 25 歲時，搬到哪一個「音樂之都」？", a: ["維也納", "巴黎", "倫敦"], why: "他辭去宮廷工作，在維也納當自由的作曲家和鋼琴家。" },
+  { q: "鋼琴是怎麼發出聲音的？", a: ["琴槌敲打琴弦", "用弓拉琴弦", "把氣吹進管子"], why: "按下琴鍵，琴槌就會彈上去敲到琴弦，所以影片說鋼琴也像打擊樂器。" },
+  { q: "直立式鋼琴為什麼把琴弦改成直的？", a: ["比較節省空間", "聲音會比較高", "比較好搬上車"], why: "越來越多人想在家裡放鋼琴，直立式鋼琴佔的地方比較小。" },
+  { q: "歌劇《魔笛》裡的「捕鳥人」叫什麼名字？", a: ["帕帕基諾", "塔米諾", "薩拉斯妥"], why: "帕帕基諾最後遇到了他的真愛帕帕基娜，兩人唱了一段有趣的二重唱。" }
+];
+const PAIRS = [
+  { term: "變奏曲", desc: "用一個簡單的旋律做很多變化" },
+  { term: "琴槌", desc: "按下琴鍵後，敲打琴弦的小槌子" },
+  { term: "平台鋼琴", desc: "三角形，琴弦是橫著放的" },
+  { term: "直立式鋼琴", desc: "琴弦是直的，比較節省空間" },
+  { term: "夜后", desc: "《魔笛》裡帕米娜公主的媽媽" },
+  { term: "帕帕基諾", desc: "《魔笛》裡的捕鳥人" }
+];
+
+const app = document.getElementById("app");
+const acts = [...document.querySelectorAll(".act-pill")];
+let state = {};
+
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function setAct(n) { acts.forEach((p, i) => { p.classList.toggle("on", i === n); p.classList.toggle("done", i < n); }); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* sound */
+let soundOn = true, ctx = null;
+const soundBtn = document.getElementById("soundBtn");
+soundBtn.addEventListener("click", () => { soundOn = !soundOn; soundBtn.textContent = "音效：" + (soundOn ? "開" : "關"); soundBtn.setAttribute("aria-pressed", soundOn); });
+function tone(notes) {
+  if (!soundOn) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    let t = ctx.currentTime;
+    notes.forEach(([f, d]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d + 0.02); t += d * 0.8;
+    });
+  } catch (e) {}
+}
+const yay = () => tone([[523.25, 0.16], [659.25, 0.16], [783.99, 0.3]]);
+const nope = () => tone([[220, 0.25], [196, 0.35]]);
+
+/* 序曲 */
+function overture() {
+  setAct(0);
+  app.innerHTML = `
+    <section class="card pop">
+      <div class="eyebrow">出發</div>
+      <h2>跟著莫札特的馬車出發吧</h2>
+      <p>看完《古典魔力客》第五集，坐上十八世紀的馬車，通過兩站考驗，抵達音樂之都！</p>
+      <div class="program">
+        <div><b>第一站　選擇題</b><span class="muted">${QUESTIONS.length} 題，答完會告訴你為什麼。</span></div>
+        <div><b>第二站　配對</b><span class="muted">把名詞拖到正確的說明；也可以先點名詞、再點說明。</span></div>
+      </div>
+      <button class="btn" id="startBtn" type="button">馬車出發，開始！</button>
+    </section>`;
+  document.getElementById("startBtn").addEventListener("click", () => { state = { qi: 0, results: [], order: shuffle(QUESTIONS.map((_, i) => i)) }; tone([[392, 0.12], [523.25, 0.25]]); actOne(); });
+}
+
+/* 第一幕 */
+function actOne() {
+  setAct(1);
+  const idx = state.order[state.qi], Q = QUESTIONS[idx];
+  const opts = shuffle(Q.a.map((t, i) => ({ t, right: i === 0 })));
+  const bars = state.order.map((_, i) => `<span class="${i < state.qi ? (state.results[i] ? "ok" : "bad") : i === state.qi ? "now" : ""}"></span>`).join("");
+  app.innerHTML = `
+    <section class="card pop">
+      <div class="progress" aria-hidden="true">${bars}</div>
+      <div class="eyebrow">第一站・第 ${state.qi + 1} / ${QUESTIONS.length} 題</div>
+      <div class="qtext">${esc(Q.q)}</div>
+      <div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-right="${o.right}"><span class="k">${"ABC"[i]}</span>${esc(o.t)}</button>`).join("")}</div>
+      <div id="fb"></div>
+      <div class="next-row" id="nextRow" hidden><button class="btn" id="nextBtn" type="button">${state.qi + 1 < QUESTIONS.length ? "下一題" : "前往第二站"}</button></div>
+    </section>`;
+  const buttons = [...app.querySelectorAll(".opt")];
+  buttons.forEach(b => b.addEventListener("click", () => {
+    const right = b.dataset.right === "true";
+    buttons.forEach(x => { x.disabled = true; if (x.dataset.right === "true") x.classList.add("ok"); });
+    if (!right) b.classList.add("bad");
+    state.results.push(right);
+    right ? yay() : nope();
+    const fb = document.getElementById("fb");
+    fb.className = "feedback " + (right ? "ok" : "bad");
+    fb.innerHTML = `<b>${right ? "答對了！" : "再想想看～正確答案是「" + esc(Q.a[0]) + "」"}</b><span>${esc(Q.why)}</span>`;
+    document.getElementById("nextRow").hidden = false;
+    document.getElementById("nextBtn").focus();
+  }));
+  app.addEventListener("click", function once(e) {
+    if (e.target.closest("#nextBtn")) { app.removeEventListener("click", once); state.qi++; state.qi < QUESTIONS.length ? actOne() : actTwo(); }
+  });
+}
+
+/* 第二幕 */
+function actTwo() {
+  setAct(2);
+  state.placed = {}; state.selected = null; state.checked = false;
+  const descs = shuffle(PAIRS);
+  app.innerHTML = `
+    <section class="card pop">
+      <div class="eyebrow">第二站・配對</div>
+      <h2>把名詞送到正確的說明</h2>
+      <p class="muted">用手指拖曳名詞到說明旁的空格；或先點一下名詞，再點說明。放錯了可以點空格把它拿回來。</p>
+      <div class="bank" id="bank"></div>
+      <div class="slots" id="slots">${descs.map(p => `
+        <div class="slot" role="button" tabindex="0" data-term="${esc(p.term)}">
+          <div class="drop">放在這裡</div><div>${esc(p.desc)}</div>
+        </div>`).join("")}</div>
+      <div id="fb2"></div>
+      <div class="next-row"><button class="btn" id="checkBtn" type="button" disabled>交卷，看看對幾個</button></div>
+    </section>`;
+  renderBank();
+  const slots = [...app.querySelectorAll(".slot")];
+  slots.forEach(s => {
+    const act = () => {
+      if (state.checked) return;
+      const key = s.dataset.term;
+      if (state.selected) { place(state.selected, key); }
+      else if (state.placed[key]) { delete state.placed[key]; renderSlots(); renderBank(); }
+    };
+    s.addEventListener("click", act);
+    s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+  });
+  document.getElementById("checkBtn").addEventListener("click", checkMatch);
+}
+function placedTerms() { return Object.values(state.placed); }
+function renderBank() {
+  const bank = document.getElementById("bank");
+  const left = PAIRS.map(p => p.term).filter(t => !placedTerms().includes(t));
+  bank.innerHTML = left.length ? shuffleStable(left).map(t => `<button class="chip${state.selected === t ? " sel" : ""}" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("") : `<span class="muted">全部放好了！檢查一下，再按「交卷」。</span>`;
+  bank.querySelectorAll(".chip").forEach(attachDrag);
+  document.getElementById("checkBtn").disabled = left.length > 0;
+}
+const stableOrder = {};
+function shuffleStable(list) { list.forEach(t => { if (!(t in stableOrder)) stableOrder[t] = Math.random(); }); return list.slice().sort((a, b) => stableOrder[a] - stableOrder[b]); }
+function renderSlots() {
+  app.querySelectorAll(".slot").forEach(s => {
+    const t = state.placed[s.dataset.term];
+    const d = s.querySelector(".drop");
+    d.textContent = t || "放在這裡"; d.classList.toggle("filled", !!t);
+  });
+}
+function place(term, slotKey) {
+  for (const k in state.placed) if (state.placed[k] === term) delete state.placed[k];
+  state.placed[slotKey] = term; state.selected = null;
+  tone([[440, 0.08]]);
+  renderSlots(); renderBank();
+}
+function attachDrag(chip) {
+  chip.addEventListener("pointerdown", e => {
+    if (state.checked) return;
+    const term = chip.dataset.t, sx = e.clientX, sy = e.clientY;
+    let ghost = null, over = null;
+    chip.setPointerCapture(e.pointerId);
+    const move = ev => {
+      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) {
+        ghost = chip.cloneNode(true); ghost.classList.add("ghost"); document.body.appendChild(ghost);
+      }
+      if (ghost) {
+        ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        const s = el && el.closest(".slot");
+        if (over && over !== s) over.classList.remove("hover");
+        over = s; if (s) s.classList.add("hover");
+      }
+    };
+    const up = ev => {
+      chip.removeEventListener("pointermove", move); chip.removeEventListener("pointerup", up); chip.removeEventListener("pointercancel", up);
+      if (over) over.classList.remove("hover");
+      if (ghost) { ghost.remove(); if (over && ev.type === "pointerup") place(term, over.dataset.term); }
+      else { state.selected = state.selected === term ? null : term; renderBank(); }
+    };
+    chip.addEventListener("pointermove", move); chip.addEventListener("pointerup", up); chip.addEventListener("pointercancel", up);
+  });
+}
+function checkMatch() {
+  state.checked = true;
+  let right = 0;
+  app.querySelectorAll(".slot").forEach(s => {
+    const ok = state.placed[s.dataset.term] === s.dataset.term;
+    if (ok) right++;
+    s.classList.add(ok ? "ok" : "bad");
+    if (!ok) s.querySelector(".drop").textContent = `${state.placed[s.dataset.term]} → 應該是 ${s.dataset.term}`;
+  });
+  state.matchRight = right;
+  right === PAIRS.length ? yay() : nope();
+  const fb = document.getElementById("fb2");
+  fb.className = "feedback " + (right === PAIRS.length ? "ok" : "bad");
+  fb.innerHTML = `<b>配對對了 ${right} / ${PAIRS.length} 個</b><span>${right === PAIRS.length ? "全對，太厲害了！" : "紅色的地方看看正確答案，記起來喔。"}</span>`;
+  const btn = document.getElementById("checkBtn");
+  btn.textContent = "到達終點，看總成績"; btn.disabled = false;
+  btn.replaceWith(btn.cloneNode(true));
+  document.getElementById("checkBtn").addEventListener("click", curtainCall);
+}
+
+/* 謝幕 */
+function curtainCall() {
+  setAct(3);
+  const q = state.results.filter(Boolean).length, m = state.matchRight;
+  const total = QUESTIONS.length + PAIRS.length, got = q + m, ratio = got / total;
+  const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
+  const msg = stars === 3 ? "抵達維也納！你是小小音樂神童。" : stars === 2 ? "旅途很順利！再複習一下就更完美了。" : "馬車輪子掉了一下沒關係，再看一次影片，下次一定更好！";
+  const wrong = state.order.map((qi, i) => state.results[i] ? null : QUESTIONS[qi]).filter(Boolean);
+  app.innerHTML = `
+    <section class="card pop">
+      <div class="eyebrow">終點</div>
+      <h2>${msg}</h2>
+      <div class="stars" aria-label="${stars} 顆星">${"★".repeat(stars)}<span class="off">${"★".repeat(3 - stars)}</span></div>
+      <div class="score-grid">
+        <div><span class="muted">第一站 選擇題</span><br><b>${q} / ${QUESTIONS.length}</b></div>
+        <div><span class="muted">第二站 配對</span><br><b>${m} / ${PAIRS.length}</b></div>
+        <div><span class="muted">總分</span><br><b>${got} / ${total}</b></div>
+      </div>
+      ${wrong.length ? `<p><b>答錯的題目，再看一次：</b></p><ul class="review">${wrong.map(w => `<li>${esc(w.q)}<br><span class="muted">答案：${esc(w.a[0])}。${esc(w.why)}</span></li>`).join("")}</ul>` : ""}
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="againBtn" type="button">再玩一次</button>
+      </div>
+    </section>`;
+  if (stars === 3) tone([[523.25, 0.14], [659.25, 0.14], [783.99, 0.14], [1046.5, 0.4]]);
+  document.getElementById("againBtn").addEventListener("click", overture);
+}
+
+overture();
+</script>
+<a href="./" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#3b2a1a;color:#fff;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;text-decoration:none;opacity:.88;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回首頁</a><!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body></html>

@@ -1,0 +1,439 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>交響樂團大挑戰</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: concert-hall velvet question band with brass-gold action buttons; sort and conducting stages sit between question and feedback */
+:root{--bg:#f0ebee;--panel:#ffffff;--ink:#2a141a;--muted:#6d5560;--line:#e1d3d9;--key:#f8f4f6;--hero:#6e1b2c;--hero-ink:#ffffff;--accent:#c9952e;--accent-ink:#24160a;--ok:#257a4c;--okbg:#e1f2e8;--no:#b23c2c;--nobg:#fbe6e1;--teamA:#d1443a;--teamB:#2563c9;--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160c10;--panel:#22141a;--ink:#f3e7ea;--muted:#bba3ac;--line:#3e2830;--key:#2a1920;--hero:#8c2a3e;--hero-ink:#ffffff;--accent:#dcaa48;--accent-ink:#24160a;--ok:#6ccb94;--okbg:#173526;--no:#f28a77;--nobg:#3b211c;--teamA:#e0574c;--teamB:#4a83e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#160c10;--panel:#22141a;--ink:#f3e7ea;--muted:#bba3ac;--line:#3e2830;--key:#2a1920;--hero:#8c2a3e;--hero-ink:#ffffff;--accent:#dcaa48;--accent-ink:#24160a;--ok:#6ccb94;--okbg:#173526;--no:#f28a77;--nobg:#3b211c;--teamA:#e0574c;--teamB:#4a83e0;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;margin:0;padding-block:20px 40px;padding-inline:16px}
+#app{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:900;font-size:18px;color:var(--hero)}
+.prog{flex:1 1 120px;min-width:80px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--hero);border-radius:99px;transition:width .4s}
+.scores{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:15px;padding:4px 12px;border-radius:99px;background:var(--panel);border:2px solid var(--line);font-variant-numeric:tabular-nums}
+.pill b{font-size:17px;margin-left:4px}
+.pill.t0{border-color:var(--teamA)} .pill.t1{border-color:var(--teamB)}
+.pill.t0.on{background:var(--teamA);color:#fff} .pill.t1.on{background:var(--teamB);color:#fff}
+.snd{font-size:14px;background:none;border:2px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer;color:var(--muted)}
+
+/* start */
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:28px 26px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.motif{position:absolute;right:-6px;top:-6px;width:min(46%,300px);opacity:.9;pointer-events:none}
+.motif svg{width:100%;height:auto;display:block}
+.eyebrow{margin:0;font-size:14px;letter-spacing:.14em;opacity:.85}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,7vw,56px);line-height:1.15;margin:0;text-wrap:balance;max-width:14em;position:relative}
+.lede{margin:0;max-width:32em;font-size:17px;opacity:.95;position:relative}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;position:relative}
+.chip{font-size:14px;padding:3px 12px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--hero-ink) 55%,transparent)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mode{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px 22px;cursor:pointer;transition:transform .12s,border-color .12s}
+.mode strong{font-family:var(--display);font-size:24px;font-weight:900;color:var(--hero)}
+.mode span{color:var(--muted);font-size:16px}
+.mode:hover{border-color:var(--accent);transform:translateY(-2px)}
+.foot{color:var(--muted);font-size:14px;text-align:center;margin:0}
+
+/* card */
+.card{background:var(--panel);border-radius:18px;border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.qhead{background:var(--hero);color:var(--hero-ink);padding:18px 22px 20px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;letter-spacing:.06em}
+.kind{padding:1px 10px;border-radius:99px;background:color-mix(in srgb,var(--hero-ink) 18%,transparent)}
+.turn{padding:1px 12px;border-radius:99px;color:#fff;font-weight:700}
+.turn.t0{background:var(--teamA)} .turn.t1{background:var(--teamB)}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.45;margin:8px 0 0;text-wrap:balance}
+
+/* stage */
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 20px 4px}
+.hint{margin:0;color:var(--muted);font-size:16px;text-align:center}
+.play{display:flex;align-items:center;gap:12px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:14px 30px;font-size:22px;font-weight:700;cursor:pointer}
+.play:disabled{opacity:.6;cursor:default}
+.tri{width:0;height:0;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.pulse{width:88px;height:88px;display:grid;place-items:center}
+.pulse i{width:28px;height:28px;border-radius:50%;background:var(--line)}
+.pulse.hit i{animation:pop .35s ease-out}
+.pulse.big i{background:var(--hero)}
+.pulse.hit:not(.big) i{background:var(--accent)}
+@keyframes pop{0%{transform:scale(1.9)}100%{transform:scale(1)}}
+.pulse.big.hit i{animation:popbig .4s ease-out}
+@keyframes popbig{0%{transform:scale(2.9)}100%{transform:scale(1)}}
+.beats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;align-items:center}
+.bar{display:flex;gap:6px;padding:6px 10px;border-left:3px solid var(--line)}
+.bar:first-child{border-left:0}
+.d{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--key);border:2px solid var(--line);color:var(--muted);transition:transform .1s}
+.d.s{width:46px;height:46px;font-size:16px;font-weight:700;border-color:var(--hero);color:var(--hero)}
+.d.now{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:scale(1.15)}
+.d.s.now{background:var(--hero);color:var(--hero-ink)}
+.cond{width:min(100%,300px);height:auto;background:var(--key);border-radius:14px;border:2px solid var(--line)}
+.cond .floor{stroke:var(--line);stroke-width:2;stroke-dasharray:5 6}
+.cond .trail{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.cond .tip{fill:var(--hero)}
+.cond .ring{fill:none;stroke:var(--hero);stroke-width:3;opacity:0}
+.cond .ring.flash{animation:ring .5s ease-out}
+@keyframes ring{0%{opacity:.9;r:8}100%{opacity:0;r:30}}
+.cond .num{font-family:var(--display);font-weight:900;font-size:22px;fill:var(--hero)}
+
+/* options */
+.opts{display:grid;grid-template-columns:1fr;gap:10px;padding:20px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--key);border:2px solid var(--line);border-radius:12px;padding:14px 18px;font-size:clamp(18px,3.4vw,22px);cursor:pointer;min-width:0;transition:transform .08s,border-color .12s}
+.opt b{font-family:var(--display);font-weight:900;color:var(--hero);min-width:1.2em}
+.opt span{min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.opt:disabled:not(.ok):not(.no){opacity:.6}
+
+/* sort */
+.sort{display:flex;flex-direction:column;gap:14px;padding:20px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:52px;padding:12px;border-radius:12px;border:2px dashed var(--line);align-items:center}
+.done-note{color:var(--muted);font-size:16px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.bucket{border:2px solid var(--line);border-radius:12px;padding:10px 12px 12px;min-height:104px;background:var(--key);cursor:pointer;transition:border-color .12s}
+.bucket.ready{border-color:var(--accent);border-style:dashed}
+.bucket h3{margin:0 0 8px;font-family:var(--display);font-size:18px;color:var(--hero)}
+.slot{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{display:inline-flex;flex-direction:column;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:99px;padding:6px 16px;font-size:18px;cursor:pointer;line-height:1.3}
+.chipbtn.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:translateY(-2px)}
+.chipbtn.ok{background:var(--okbg);border-color:var(--ok)}
+.chipbtn.no{background:var(--nobg);border-color:var(--no)}
+.chipbtn small{font-size:12px;color:var(--no)}
+.chipbtn:disabled{cursor:default}
+
+/* feedback */
+#fb{display:flex;flex-direction:column;gap:14px;padding:0 20px 22px}
+#fb:empty{display:none}
+.fb{padding:14px 18px;border-radius:12px}
+.fb p{margin:2px 0 0}
+.fb.ok{background:var(--okbg)} .fb.no{background:var(--nobg)}
+.fb strong{font-size:21px}
+.fb.ok strong{color:var(--ok)} .fb.no strong{color:var(--no)}
+.next{align-self:flex-start;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 30px;font-size:20px;font-weight:700;cursor:pointer}
+.next:disabled{opacity:.55;cursor:default}
+.ghost{background:none;border:2px solid var(--line);border-radius:12px;padding:10px 20px;font-size:17px;cursor:pointer;color:var(--ink)}
+
+/* end */
+.end{padding:28px 24px;align-items:center;text-align:center;gap:12px}
+.end .eyebrow{color:var(--muted)}
+.big{font-family:var(--display);font-weight:900;font-size:clamp(30px,7vw,48px);margin:0;color:var(--hero)}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(56px,14vw,96px);line-height:1;color:var(--hero);font-variant-numeric:tabular-nums}
+.score small{font-size:.4em;color:var(--muted)}
+.stars{font-size:40px;color:var(--accent);letter-spacing:.08em}
+.stars span{color:var(--line)}
+.msg{margin:0;font-size:20px}
+.vs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.side{min-width:150px;padding:14px 22px;border-radius:16px;color:#fff;display:flex;flex-direction:column}
+.side b{font-family:var(--display);font-size:56px;line-height:1.1;font-variant-numeric:tabular-nums}
+.side.t0{background:var(--teamA)} .side.t1{background:var(--teamB)}
+.review{width:100%;text-align:left;background:var(--key);border-radius:14px;padding:14px 18px;border:2px solid var(--line)}
+.review h3{margin:0 0 6px;font-family:var(--display);color:var(--hero)}
+.review ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+.review li span{display:block}
+.review li b{display:block;font-weight:500;color:var(--ok);font-size:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.row .next{align-self:auto}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main id="app" aria-live="polite"></main>
+<script>window.QUIZ={"short": "交響樂團小測驗", "title": "交響樂團大挑戰", "eyebrow": "古典魔力課・世紀末與交響樂團", "lede": "幫樂器找家族、看指揮棒猜拍子，再挑戰樂團和音樂會的小知識。可以自己玩，也可以分兩隊比賽！", "perfect": "全部答對！你可以當小指揮了！", "teams": ["紅隊", "藍隊"], "motif": "<svg viewBox=\"0 0 300 200\" fill=\"none\"><path d=\"M60 40 L 250 170\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-opacity=\".85\"/><circle cx=\"250\" cy=\"170\" r=\"12\" fill=\"currentColor\" fill-opacity=\".85\"/><path d=\"M150 30 C 120 90, 120 140, 150 170 C 170 140, 220 130, 250 140 C 230 100, 190 60, 150 30\" stroke=\"currentColor\" stroke-opacity=\".3\" stroke-width=\"3\" stroke-dasharray=\"6 7\"/></svg>", "questions": [{"t": "sort", "q": "幫八種樂器找到家！先點樂器，再點它的家族。", "groups": ["弦樂器", "木管樂器", "銅管樂器", "打擊樂器"], "items": [{"n": "小提琴", "g": 0}, {"n": "大提琴", "g": 0}, {"n": "長笛", "g": 1}, {"n": "單簧管", "g": 1}, {"n": "小號", "g": 2}, {"n": "法國號", "g": 2}, {"n": "定音鼓", "g": 3}, {"n": "三角鐵", "g": 3}], "e": "弦樂器用弓拉弦；木管靠吹孔或簧片；銅管靠嘴唇振動；打擊樂器用敲、打、搖。"}, {"t": "sort", "q": "第二批樂器也迷路了！幫它們回家。", "groups": ["弦樂器", "木管樂器", "銅管樂器", "打擊樂器"], "items": [{"n": "中提琴", "g": 0}, {"n": "低音提琴", "g": 0}, {"n": "雙簧管", "g": 1}, {"n": "低音管", "g": 1}, {"n": "長號", "g": 2}, {"n": "低音號", "g": 2}, {"n": "大鼓", "g": 3}, {"n": "鈸", "g": 3}], "e": "名字有「提琴」是弦樂器、「管」多半是木管、「號」是銅管、鼓和鈸是打擊樂器。"}, {"t": "conduct", "q": "看指揮棒的路線，他在打幾拍子？", "meter": 2, "bpm": 66, "a": "二拍子", "order": ["二拍子", "三拍子"], "e": "往下是第 1 拍、往上是第 2 拍，兩拍一個循環：二拍子。"}, {"t": "conduct", "q": "換一位指揮！這次是幾拍子？", "meter": 3, "bpm": 72, "a": "三拍子", "order": ["二拍子", "三拍子"], "e": "往下、往右、往上，三拍一個循環：三拍子。可以用它來指揮圓舞曲！"}, {"t": "choice", "q": "銅管樂器是怎麼發出聲音的？", "a": "嘴唇在吹嘴上振動", "w": ["用弓拉弦", "用撥片撥弦", "敲打鼓面"], "e": "吹銅管樂器時，嘴唇要在吹嘴上「噗噗」振動，聲音才會出來。"}, {"t": "choice", "q": "「管弦樂團」是由哪些樂器組成的？", "a": "管樂器和弦樂器，再加上打擊樂器", "w": ["只有弦樂器", "只有鋼琴和合唱團", "只有銅管樂器"], "e": "管樂器加上弦樂器就是管弦樂團，再加上打擊樂器，聲音就更豐富了。只有弦樂器的叫弦樂團。"}, {"t": "choice", "q": "「樂團首席」在樂團裡像什麼角色？", "a": "大隊長", "w": ["小隊長", "觀眾", "售票員"], "e": "樂團首席帶領所有聲部首席，也代表樂團和指揮溝通，就像大隊長。"}, {"t": "choice", "q": "每個聲部裡的「小隊長」叫做什麼？", "a": "聲部首席", "w": ["樂團首席", "指揮", "音樂總監"], "e": "聲部首席帶領自己聲部的團員，配合指揮的指示。"}, {"t": "choice", "q": "在巴洛克時期，指揮主要負責什麼？", "a": "打拍子", "w": ["寫曲子", "賣門票", "搬樂器"], "e": "巴洛克時期的指揮主要就是打拍子；後來樂團變大，指揮的工作也變多了。"}, {"t": "choice", "q": "浪漫時期以後，指揮除了打拍子，還要做什麼？", "a": "帶出強弱、樂句和情感", "w": ["坐在觀眾席一起聽", "幫每個團員調音", "只負責上台鞠躬"], "e": "指揮像說故事的人，要整合大家的想法，讓聲音平衡，帶出音樂的情感。"}, {"t": "choice", "q": "遇到強而有力的樂段，指揮的動作會怎麼樣？", "a": "動作變大、更用力", "w": ["動作變小、更放鬆", "停下來不動", "轉身背對樂團"], "e": "強的地方動作大而有力；柔和的地方動作會放鬆、變小。"}, {"t": "choice", "q": "為什麼現在的指揮棒又小又輕？", "a": "以前有人用大木棍打拍子，結果戳傷了自己的腳", "w": ["因為木頭太貴了", "為了方便放進口袋", "小指揮棒的聲音比較大"], "e": "法國作曲家盧利用大木棍敲地板打拍子，不小心戳到自己的腳。現在的小指揮棒安全又看得清楚。"}, {"t": "choice", "q": "19 世紀末的歐洲人面對很多新科技，心情是怎樣的？", "a": "又期待、又擔心", "w": ["只有開心", "只有害怕", "一點感覺都沒有"], "e": "大家期待新科技帶來進步，又擔心未來，還懷念過去，這種矛盾的心情就是「世紀末」。"}, {"t": "choice", "q": "馬勒的音樂常常給人什麼感覺？", "a": "甜美中帶著淡淡的憂傷", "w": ["一直很生氣", "像進行曲一樣整齊", "只有安靜、沒有變化"], "e": "馬勒的音樂讓人想微笑又有點想哭，就像世紀末矛盾的心情。"}, {"t": "choice", "q": "理查・史特勞斯和馬勒有什麼共同點？", "a": "都是有名的超級巨星指揮", "w": ["都是巴洛克時期的人", "都寫了《藍色多瑙河》", "都是小提琴家"], "e": "他們用獨特的詮釋聞名，成了指揮界的超級巨星，也都是作曲家。"}, {"t": "tf", "q": "聽音樂會遲到了，要等到中場休息才能進場。", "a": true, "e": "這是馬勒當音樂總監時訂的規矩，讓大家能專心聽演出。"}, {"t": "tf", "q": "聽音樂會時，可以一邊吃東西、一邊聊天。", "a": false, "e": "演出中要安靜坐好，不吃東西、不聊天、不隨意鼓掌，才不會打擾演奏和其他觀眾。"}]};</script>
+<script>
+(function(){
+const C = window.QUIZ, app = document.getElementById('app');
+const KIND = {choice:'選擇題', tf:'是非題', listen:'聽聽看', conduct:'看指揮', sort:'分類挑戰'};
+const OKW = ['答對了！','太棒了！','完全正確！','好厲害！','沒錯！'];
+const NOW = ['差一點點！','再想想看！','沒關係，記起來！'];
+let ac = null, soundOn = true, timers = [], raf = 0, S = null;
+
+/* ---------- sound ---------- */
+function audio(){
+  if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ ac = null; } }
+  if(ac && ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(f, t, d, type, g){
+  const a = audio(); if(!a) return;
+  const o = a.createOscillator(), v = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  v.gain.setValueAtTime(0.0001, t);
+  v.gain.exponentialRampToValueAtTime(g, t + 0.012);
+  v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(v).connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+}
+const boom = t => { tone(98, t, 0.38, 'sine', 0.75); tone(196, t, 0.12, 'triangle', 0.18); };
+const chak = t => { [392, 494, 587].forEach(f => tone(f, t, 0.13, 'triangle', 0.1)); };
+function playPattern(meter, bars, bpm, onBeat){
+  const a = audio(); if(!a) return 0;
+  const spb = 60 / bpm, t0 = a.currentTime + 0.15, n = meter * bars;
+  for(let i = 0; i < n; i++){
+    const t = t0 + i * spb;
+    (i % meter === 0 ? boom : chak)(t);
+    if(onBeat) timers.push(setTimeout(() => onBeat(i), Math.max(0, (t - a.currentTime) * 1000)));
+  }
+  return n * spb * 1000 + 250;
+}
+function sfx(ok){
+  if(!soundOn) return; const a = audio(); if(!a) return; const t = a.currentTime + 0.02;
+  if(ok){ tone(660, t, 0.18, 'sine', 0.22); tone(880, t + 0.12, 0.3, 'sine', 0.22); }
+  else { tone(247, t, 0.22, 'triangle', 0.18); tone(196, t + 0.14, 0.32, 'triangle', 0.18); }
+}
+
+/* ---------- helpers ---------- */
+const shuffle = arr => { const a = [...arr]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function clearRun(){ timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
+const cur = () => S.order[S.idx];
+function prep(q){
+  const o = Object.assign({}, q);
+  if(q.t === 'tf'){ o.opts = ['○ 對', '× 錯']; o.ans = q.a ? '○ 對' : '× 錯'; }
+  else if(q.t !== 'sort'){ o.ans = q.a; o.opts = q.order ? q.order.slice() : shuffle([q.a, ...q.w]); }
+  else { o.items = shuffle(q.items); o.place = o.items.map(() => -1); o.sel = -1; }
+  return o;
+}
+
+/* ---------- top bar ---------- */
+function topHTML(){
+  const n = S ? S.order.length : C.questions.length;
+  const pct = S ? Math.round((S.idx + (S.answered ? 1 : 0)) / n * 100) : 0;
+  let score = '';
+  if(S && S.mode === 'team'){
+    const turn = S.idx % 2;
+    score = C.teams.map((t, i) => `<span class="pill t${i}${turn === i && !S.done ? ' on' : ''}">${t} <b>${S.team[i]}</b></span>`).join('');
+  } else if(S){ score = `<span class="pill solo">得分 <b>${S.score}</b></span>`; }
+  return `<header class="top" id="top"><span class="brand">${C.short}</span>
+    <div class="prog" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="scores">${score}</div>
+    <button class="snd" id="snd" aria-pressed="${soundOn}">音效${soundOn ? '開' : '關'}</button></header>`;
+}
+function refreshTop(){ const t = document.getElementById('top'); if(t){ t.outerHTML = topHTML(); bindSnd(); } }
+function bindSnd(){ const b = document.getElementById('snd'); if(b) b.onclick = () => { soundOn = !soundOn; refreshTop(); }; }
+
+/* ---------- start ---------- */
+function renderStart(){
+  clearRun(); S = null;
+  const kinds = [...new Set(C.questions.map(q => q.t))].map(k => `<span class="chip">${KIND[k]}</span>`).join('');
+  app.innerHTML = `<section class="hero">
+      <div class="motif" aria-hidden="true">${C.motif}</div>
+      <p class="eyebrow">${C.eyebrow}</p>
+      <h1>${C.title}</h1>
+      <p class="lede">${C.lede}</p>
+      <div class="kinds">${kinds}<span class="chip">共 ${C.questions.length} 題</span></div>
+    </section>
+    <section class="modes">
+      <button class="mode" id="solo"><strong>個人挑戰</strong><span>自己作答，最後看成績和需要複習的題目。</span></button>
+      <button class="mode" id="team"><strong>兩隊對抗</strong><span>${C.teams[0]}和${C.teams[1]}輪流作答，答對加一分。</span></button>
+    </section>
+    <p class="foot">有「聽聽看」的題目，請先打開喇叭。鍵盤按 1–4 作答，按 Enter 到下一題。</p>`;
+  document.getElementById('solo').onclick = () => begin('solo');
+  document.getElementById('team').onclick = () => begin('team');
+}
+function begin(mode){
+  audio();
+  S = {mode, order: shuffle(C.questions).map(prep), idx: 0, score: 0, team: [0, 0], missed: [], answered: false, done: false};
+  renderQ();
+}
+
+/* ---------- question ---------- */
+function renderQ(){
+  clearRun(); S.answered = false;
+  const q = cur(), last = S.idx === S.order.length - 1;
+  const turn = S.mode === 'team' ? `<span class="turn t${S.idx % 2}">${C.teams[S.idx % 2]}作答</span>` : '';
+  let stage = '';
+  if(q.t === 'listen') stage = `<div class="stage">
+      <button class="play" id="play"><span class="tri" aria-hidden="true"></span><span>播放音樂</span></button>
+      <div class="pulse" id="pulse" aria-hidden="true"><i></i></div>
+      <p class="hint">「蹦」比較重，「恰」比較輕。數一數，每一組有幾拍？</p>
+      <div class="beats" id="beats" hidden></div></div>`;
+  if(q.t === 'conduct') stage = `<div class="stage">${conductSVG(q.meter)}<p class="hint">盯著指揮棒的路線，一個循環有幾拍？</p></div>`;
+  if(q.t === 'sort') stage = `<div class="sort" id="sort"></div>`;
+  const opts = q.t === 'sort' ? '' : `<div class="opts ${q.opts.length === 2 ? 'two' : ''}">${q.opts.map((o, i) => `<button class="opt" id="opt${i}" data-i="${i}"><b>${i + 1}</b><span>${o}</span></button>`).join('')}</div>`;
+  app.innerHTML = topHTML() + `<section class="card">
+      <div class="qhead"><div class="qmeta"><span>第 ${S.idx + 1} 題 / 共 ${S.order.length} 題</span><span class="kind">${KIND[q.t]}</span>${turn}</div>
+      <h2 class="q">${q.q}</h2></div>${stage}${opts}<div id="fb"></div></section>`;
+  bindSnd();
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
+  if(q.t === 'listen') document.getElementById('play').onclick = () => playListen(q, false);
+  if(q.t === 'conduct') animateConduct(q.meter, q.bpm, false);
+  if(q.t === 'sort') drawSort(q);
+  void last;
+}
+
+/* listen */
+function playListen(q, showBeats){
+  timers.forEach(clearTimeout); timers = [];
+  const pulse = document.getElementById('pulse');
+  const dots = showBeats ? [...document.querySelectorAll('#beats .d')] : [];
+  const btn = document.getElementById(showBeats ? 'replay' : 'play');
+  if(btn) btn.disabled = true;
+  const dur = playPattern(q.meter, q.bars, q.bpm, i => {
+    const strong = i % q.meter === 0;
+    if(pulse){ pulse.className = 'pulse'; void pulse.offsetWidth; pulse.className = 'pulse ' + (strong ? 'hit big' : 'hit'); }
+    dots.forEach(d => d.classList.remove('now')); if(dots[i]) dots[i].classList.add('now');
+  });
+  if(!dur){ if(btn) btn.disabled = false; const h = document.querySelector('.hint'); if(h) h.textContent = '這台裝置無法播放聲音，請老師用鋼琴或拍手示範。'; return; }
+  timers.push(setTimeout(() => { if(btn) btn.disabled = false; dots.forEach(d => d.classList.remove('now')); }, dur));
+}
+function revealBeats(q){
+  const box = document.getElementById('beats'); if(!box) return;
+  let html = '';
+  for(let b = 0; b < q.bars; b++){
+    html += '<span class="bar">';
+    for(let i = 0; i < q.meter; i++) html += `<span class="d ${i === 0 ? 's' : ''}">${i === 0 ? '蹦' : '恰'}</span>`;
+    html += '</span>';
+  }
+  box.innerHTML = html + `<button class="ghost" id="replay">再聽一次，看強弱</button>`;
+  box.hidden = false;
+  document.getElementById('replay').onclick = () => playListen(q, true);
+}
+
+/* conduct */
+const PTS = {2: [[130, 192], [130, 46]], 3: [[112, 192], [206, 152], [112, 46]]};
+const BEND = {2: [[-38, 0], [38, 0]], 3: [[-30, 0], [0, 38], [40, -26]]};
+function conductSVG(m){
+  const p = PTS[m];
+  const nums = p.map((pt, i) => `<text class="num" x="${pt[0] + (m === 3 && i !== 1 ? -22 : 22)}" y="${pt[1] + 6}" text-anchor="middle">${i + 1}</text>`).join('');
+  return `<svg class="cond" viewBox="0 0 260 236" role="img" aria-label="指揮棒移動的路線">
+    <line class="floor" x1="40" x2="220" y1="${p[0][1] + 12}" y2="${p[0][1] + 12}"/>
+    <polyline class="trail" id="trail" points=""/>
+    <circle class="ring" id="ring" cx="-50" cy="-50" r="8"/>
+    <circle class="tip" id="tip" cx="${p[m - 1][0]}" cy="${p[m - 1][1]}" r="9"/>
+    <g id="nums" class="nums" visibility="hidden">${nums}</g></svg>`;
+}
+function animateConduct(m, bpm){
+  const p = PTS[m], bend = BEND[m], spb = 60000 / bpm;
+  const tip = document.getElementById('tip'), trail = document.getElementById('trail'), ring = document.getElementById('ring');
+  const hist = []; let t0 = performance.now(), lastBeat = -1;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now){
+    if(!tip.isConnected) return;
+    const el = (now - t0) / spb, b = Math.floor(el) % m, f = el - Math.floor(el);
+    const A = p[(b - 1 + m) % m], B = p[b];
+    const e = f * f;
+    const cx = (A[0] + B[0]) / 2 + bend[b][0], cy = (A[1] + B[1]) / 2 + bend[b][1];
+    const x = (1 - e) * (1 - e) * A[0] + 2 * (1 - e) * e * cx + e * e * B[0];
+    const y = (1 - e) * (1 - e) * A[1] + 2 * (1 - e) * e * cy + e * e * B[1];
+    tip.setAttribute('cx', x.toFixed(1)); tip.setAttribute('cy', y.toFixed(1));
+    hist.push(x.toFixed(1) + ',' + y.toFixed(1)); if(hist.length > (reduce ? 2 : 36)) hist.shift();
+    trail.setAttribute('points', hist.join(' '));
+    const ib = Math.floor(el + 0.02);
+    if(ib !== lastBeat){
+      lastBeat = ib; const P = p[ib % m];
+      ring.setAttribute('cx', P[0]); ring.setAttribute('cy', P[1]);
+      ring.classList.remove('flash'); void ring.getBoundingClientRect(); ring.classList.add('flash');
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+}
+
+/* sort */
+function drawSort(q){
+  const box = document.getElementById('sort');
+  const chip = (it, k) => {
+    const st = q.checked ? (q.place[k] === it.g ? ' ok' : ' no') : '';
+    const fix = q.checked && q.place[k] !== it.g ? `<small>→ ${q.groups[it.g]}</small>` : '';
+    return `<button class="chipbtn${q.sel === k ? ' sel' : ''}${st}" data-k="${k}" ${q.checked ? 'disabled' : ''}>${it.n}${fix}</button>`;
+  };
+  const pool = q.items.map((it, k) => q.place[k] === -1 ? chip(it, k) : '').join('');
+  const left = q.place.filter(v => v === -1).length;
+  box.innerHTML = `<div class="pool" aria-label="還沒分類的樂器">${pool || '<span class="done-note">全部放好了！按「檢查答案」。</span>'}</div>
+    <div class="buckets">${q.groups.map((g, gi) => `<div class="bucket${q.sel >= 0 && !q.checked ? ' ready' : ''}" data-g="${gi}" role="button" tabindex="0" aria-label="放進${g}">
+      <h3>${g}</h3><div class="slot">${q.items.map((it, k) => q.place[k] === gi ? chip(it, k) : '').join('')}</div></div>`).join('')}</div>
+    ${q.checked ? '' : `<button class="next" id="check" ${left ? 'disabled' : ''}>${left ? `還有 ${left} 個樂器沒放` : '檢查答案'}</button>`}`;
+  box.querySelectorAll('.chipbtn').forEach(b => b.onclick = ev => {
+    ev.stopPropagation(); const k = +b.dataset.k;
+    if(q.place[k] !== -1){ q.place[k] = -1; q.sel = k; } else q.sel = q.sel === k ? -1 : k;
+    drawSort(q);
+  });
+  box.querySelectorAll('.bucket').forEach(el => {
+    const put = () => { if(q.sel < 0 || q.checked) return; q.place[q.sel] = +el.dataset.g; q.sel = -1; drawSort(q); };
+    el.onclick = put; el.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); put(); } };
+  });
+  const ck = document.getElementById('check');
+  if(ck) ck.onclick = () => { if(S.answered) return; S.answered = true; q.checked = true; q.sel = -1; drawSort(q); finish(q.items.every((it, k) => q.place[k] === it.g)); };
+}
+
+/* ---------- answering ---------- */
+function answer(i){
+  if(S.answered) return; const q = cur(); S.answered = true;
+  const ok = q.opts[i] === q.ans;
+  app.querySelectorAll('.opt').forEach((b, k) => { b.disabled = true; if(q.opts[k] === q.ans) b.classList.add('ok'); });
+  if(!ok){ const b = document.getElementById('opt' + i); if(b) b.classList.add('no'); }
+  if(q.t === 'listen') revealBeats(q);
+  if(q.t === 'conduct'){ const n = document.getElementById('nums'); if(n) n.setAttribute('visibility', 'visible'); }
+  finish(ok);
+}
+function finish(ok){
+  const q = cur(), last = S.idx === S.order.length - 1;
+  if(ok){ if(S.mode === 'team') S.team[S.idx % 2]++; else S.score++; }
+  else S.missed.push(q);
+  sfx(ok); refreshTop();
+  const who = S.mode === 'team' ? `${C.teams[S.idx % 2]}${ok ? '加 1 分' : '這題沒拿到分'}・` : '';
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><strong>${ok ? pick(OKW) : pick(NOW)}</strong><p>${who}${q.e}</p></div>
+    <button class="next" id="next">${last ? '看成績' : '下一題'}</button>`;
+  const n = document.getElementById('next');
+  n.onclick = () => { if(last) renderEnd(); else { S.idx++; renderQ(); window.scrollTo({top: 0, behavior: 'smooth'}); } };
+  n.focus({preventScroll: true});
+}
+
+/* ---------- end ---------- */
+function renderEnd(){
+  clearRun(); S.done = true; S.answered = true;
+  const n = S.order.length;
+  let body;
+  if(S.mode === 'team'){
+    const [a, b] = S.team, win = a === b ? '平手！兩隊都很厲害！' : `${C.teams[a > b ? 0 : 1]}獲勝！`;
+    body = `<p class="eyebrow">比賽結束</p><h2 class="big">${win}</h2>
+      <div class="vs"><div class="side t0"><span>${C.teams[0]}</span><b>${a}</b></div><div class="side t1"><span>${C.teams[1]}</span><b>${b}</b></div></div>`;
+  } else {
+    const s = S.score, st = Math.round(s / n * 5);
+    const msg = s === n ? C.perfect : s >= n * 0.7 ? '很棒！你已經很懂了！' : '再看一次影片，下次一定更好！';
+    body = `<p class="eyebrow">挑戰完成</p><div class="score">${s}<small> / ${n}</small></div>
+      <div class="stars" aria-label="${st} 顆星">${'★'.repeat(st)}<span>${'☆'.repeat(5 - st)}</span></div><p class="msg">${msg}</p>`;
+  }
+  const review = S.missed.length ? `<div class="review"><h3>再複習一下</h3><ol>${S.missed.map(q => `<li><span>${q.q}</span><b>${q.t === 'sort' ? q.e : '答案：' + q.ans}</b></li>`).join('')}</ol></div>` : '';
+  app.innerHTML = topHTML() + `<section class="card end">${body}${review}
+    <div class="row"><button class="next" id="again">再玩一次</button><button class="ghost" id="home">回首頁</button></div></section>`;
+  bindSnd();
+  document.getElementById('again').onclick = () => begin(S.mode);
+  document.getElementById('home').onclick = renderStart;
+  if(soundOn){ const a = audio(); if(a){ const t = a.currentTime + 0.05; [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.12, 0.35, 'sine', 0.18)); } }
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if(!S || S.done) return;
+  if(/^[1-4]$/.test(e.key) && !S.answered){ const b = document.getElementById('opt' + (+e.key - 1)); if(b){ e.preventDefault(); b.click(); } }
+  if(e.key === 'Enter' && S.answered){ const n = document.getElementById('next'); if(n && document.activeElement !== n){ e.preventDefault(); n.click(); } }
+});
+
+renderStart();
+})();
+</script>
+
+<!--qr-->
+<button id="qrBtn" type="button" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#b8863b;color:#fff;border:0;padding:8px 14px;border-radius:20px;font:700 14px sans-serif;cursor:pointer;opacity:.92;box-shadow:0 2px 6px rgba(0,0,0,.3)">📱 掃描 QR code</button>
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;font-family:sans-serif">
+<div style="background:#fff;border-radius:16px;padding:22px 26px;text-align:center;max-width:92vw">
+<div style="font:700 18px sans-serif;color:#3b2a1a;margin-bottom:12px">用手機或平板掃描，直接進入這一頁</div>
+<div id="qrCode" style="display:inline-block;padding:10px;background:#fff"></div>
+<div id="qrUrl" style="font:12px sans-serif;color:#666;margin:10px 0;word-break:break-all;max-width:320px"></div>
+<button id="qrClose" type="button" style="background:#3b2a1a;color:#fff;border:0;padding:8px 22px;border-radius:18px;font:700 15px sans-serif;cursor:pointer">關閉</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){var b=document.getElementById('qrBtn'),x=document.getElementById('qrBox'),made=false;
+function url(){return location.href.split('#')[0].replace(/index\.html$/,'');}
+b.onclick=function(){x.style.display='flex';if(!made){made=true;var u=url();document.getElementById('qrUrl').textContent=u;
+try{new QRCode(document.getElementById('qrCode'),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById('qrCode').textContent='（QR code 載入失敗，請直接輸入下方網址）';}}};
+document.getElementById('qrClose').onclick=function(){x.style.display='none';};
+x.onclick=function(e){if(e.target===x)x.style.display='none';};})();
+</script>
+<!--/qr--></body></html>
